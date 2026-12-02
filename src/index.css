@@ -116,15 +116,18 @@ img, svg { display: block; }
 .hero-noise { position: absolute; z-index: -1; inset: 0; opacity: .14; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"); }
 :root[data-theme='light'] .hero { background: radial-gradient(ellipse at 80% 42%, rgba(83, 187, 130, 0.075), transparent 39%), radial-gradient(ellipse at 92% 88%, rgba(121, 186, 143, 0.045), transparent 28%), var(--bg); }
 :root[data-theme='light'] .hero-grid { opacity: .32; }
-.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(380px, .94fr); align-items: center; gap: 28px; padding-top: 30px; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, .88fr); align-items: center; gap: 18px; padding-top: 30px; }
 .hero-copy { position: relative; z-index: 2; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font: 500 10px/1.4 var(--font-mono); letter-spacing: .11em; }
 .hero-eyebrow { margin-bottom: 30px; color: #b0b6c7; }
 .status-pip, .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #62DDA9; box-shadow: 0 0 12px rgba(121, 239, 182, 0.75); }
 .hero-eyebrow .status-pip { animation: status-pulse 3.8s ease-in-out infinite; }
 @keyframes status-pulse { 0%, 100% { box-shadow: 0 0 8px rgba(121, 239, 182, 0.5); } 50% { box-shadow: 0 0 16px rgba(121, 239, 182, 0.95); } }
-.hero h1 { margin: 0; color: var(--ink-strong); font: 700 clamp(61px, 7.25vw, 104px)/.91 var(--font-display); letter-spacing: -.083em; }
+.hero h1 { margin: 0; color: var(--ink-strong); font: 700 clamp(63px, 7.55vw, 110px)/.9 var(--font-display); letter-spacing: -.065em; }
 .hero-title__line { display: block; white-space: nowrap; }
+.hero-title__line:first-child { letter-spacing: -.045em; }
+.hero-title__line--outline { letter-spacing: -.025em; padding-right: .06em; }
+.hero-title__line--accent { letter-spacing: -.075em; }
 .hero-title__line--outline { color: transparent; -webkit-text-stroke: 1px rgba(226, 230, 245, .77); }
 :root[data-theme='light'] .hero-title__line--outline { -webkit-text-stroke-color: rgba(45, 77, 62, 0.62); }
 .hero-title__line--accent { padding-right: .05em; background: linear-gradient(103deg, #62DDA9 3%, #36C98A 46%, #A0E8C5 95%); color: transparent; background-clip: text; -webkit-background-clip: text; }
