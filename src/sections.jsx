@@ -168,9 +168,9 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.14, ease: easeOut }}
           >
-            <span className="hero-title__line">I BUILD</span>
+            <span className="hero-title__line">I MAKE</span>
             <span className="hero-title__line hero-title__line--outline">DIGITAL</span>
-            <span className="hero-title__line hero-title__line--accent">EXPERIENCES<span className="hero-title__period">.</span></span>
+            <span className="hero-title__line hero-title__line--accent">FEEL HUMAN<span className="hero-title__period">.</span></span>
           </motion.h1>
           <motion.div
             className="hero-specialties"
@@ -178,7 +178,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.22, ease: easeOut }}
           >
-            <span className="hero-specialties__step">IDEA</span><b aria-hidden="true">→</b><span className="hero-specialties__step">INTERFACE</span><b aria-hidden="true">→</b><span className="hero-specialties__step">LIVE ON THE WEB</span>
+            <span className="hero-specialties__step">THOUGHT</span><b aria-hidden="true">→</b><span className="hero-specialties__step">CRAFT</span><b aria-hidden="true">→</b><span className="hero-specialties__step">LIVE</span>
           </motion.div>
           <motion.div
             className="hero-intro"
@@ -186,7 +186,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>I enjoy turning the messy middle of an idea into something real: a crisp interface, thoughtful interactions, and a website that works wherever it’s opened.</p>
+            <p>I build websites with personality—clear, responsive, and carefully made beneath the surface. The goal is simple: make every visit feel effortless and worth remembering.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
