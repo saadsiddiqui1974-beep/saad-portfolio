@@ -1180,3 +1180,134 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
     transition: none !important;
   }
 }
+
+
+/* Hero depth + scroll-led motion system (keeps the existing design and palette) */
+.hero-visual {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  perspective: 1200px;
+}
+.hero-core {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color .35s ease, box-shadow .4s ease, filter .35s ease;
+}
+.hero-core::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -45% 0 auto;
+  height: 34%;
+  pointer-events: none;
+  opacity: .16;
+  background: linear-gradient(180deg, transparent, rgba(126, 238, 184, .48), transparent);
+  transform: translateY(-160%);
+  animation: hero-console-scan 8.5s cubic-bezier(.45,0,.55,1) infinite;
+}
+.hero-core::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .36;
+  background: radial-gradient(ellipse at 12% 0%, rgba(118, 232, 177, .12), transparent 42%);
+}
+.hero-core__topbar,
+.hero-core__code,
+.hero-core__footer {
+  position: relative;
+  z-index: 1;
+}
+.hero-core__code p {
+  border-radius: 3px;
+  animation: hero-code-arrive .55s cubic-bezier(.2,.8,.2,1) both;
+  transition: background .22s ease, padding-left .22s ease;
+}
+.hero-core__code p:nth-child(1) { animation-delay: .08s; }
+.hero-core__code p:nth-child(2) { animation-delay: .16s; }
+.hero-core__code p:nth-child(3) { animation-delay: .24s; }
+.hero-core__code p:nth-child(4) { animation-delay: .32s; }
+.hero-core__code p:nth-child(5) { animation-delay: .4s; }
+.hero-core__code p:hover {
+  padding-left: 5px;
+  background: rgba(114, 223, 167, .055);
+}
+.hero-core__code p:hover .code-muted { color: #9edbb9; }
+.hero-core__filename { transition: color .25s ease; }
+.hero-core:hover .hero-core__filename { color: #a9d8bd; }
+.hero-core__lights i { transition: transform .25s ease, box-shadow .25s ease; }
+.hero-core:hover .hero-core__lights i { box-shadow: 0 0 8px currentColor; }
+.hero-core:hover {
+  border-color: rgba(137, 240, 190, .36);
+  box-shadow: 0 34px 110px rgba(0, 0, 0, .43), 0 0 82px rgba(70, 185, 129, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.hero-note { transition: color .3s ease, letter-spacing .3s ease, opacity .3s ease; }
+.hero-note--top .hero-note__line { transform-origin: left; animation: hero-note-line 4s ease-in-out infinite; }
+.hero-note--bottom svg { animation: hero-note-spark 5s ease-in-out infinite; }
+.hero-coordinate { transition: color .3s ease, letter-spacing .3s ease; }
+.hero-visual:hover .hero-coordinate { color: var(--muted); letter-spacing: .14em; }
+.scroll-cue__track { overflow: hidden; }
+.scroll-cue__track span { will-change: transform; }
+.section-heading__rule { transform-origin: left center; }
+@keyframes hero-console-scan {
+  0%, 12% { transform: translateY(-160%); opacity: 0; }
+  24% { opacity: .5; }
+  56%, 100% { transform: translateY(420%); opacity: 0; }
+}
+@keyframes hero-code-arrive {
+  from { opacity: .15; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-note-line {
+  0%, 100% { transform: scaleX(.72); opacity: .55; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes hero-note-spark {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(16deg) scale(1.12); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-visual:hover .orbit--outer { border-color: rgba(144, 220, 183, .32); }
+  .hero-visual:hover .orbit__node { box-shadow: 0 0 20px rgba(121, 239, 182, .95); }
+  .hero-visual:hover .hero-visual__halo { opacity: 1; filter: blur(17px); }
+}
+@supports (animation-timeline: view()) {
+  .section-heading__rule {
+    animation: section-rule-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 12% cover 32%;
+  }
+  .hero-grid {
+    animation: hero-grid-scroll-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 72vh;
+  }
+}
+@keyframes section-rule-draw {
+  from { transform: scaleX(.08); opacity: .25; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes hero-grid-scroll-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 110px, 110px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-core::before,
+  .hero-core__code p,
+  .hero-note--top .hero-note__line,
+  .hero-note--bottom svg,
+  .hero-grid,
+  .section-heading__rule {
+    animation: none !important;
+  }
+  .hero-visual,
+  .hero-core,
+  .hero-core__code p,
+  .hero-note,
+  .hero-coordinate {
+    transition: none !important;
+    will-change: auto;
+  }
+}
