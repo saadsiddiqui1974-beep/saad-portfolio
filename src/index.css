@@ -1747,6 +1747,28 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
   transform: translateX(.045em) rotate(-1.3deg);
   transform-origin: left center;
 }
+.hero-title__line--italic::after {
+  content: "";
+  position: absolute;
+  left: .08em;
+  bottom: -.075em;
+  width: 43%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(116, 232, 183, .8), rgba(116, 232, 183, .08));
+  transform: rotate(-1.5deg);
+  transform-origin: left;
+}
+.hero-title__line--italic::before {
+  content: "";
+  position: absolute;
+  left: calc(43% + .08em);
+  bottom: calc(-.075em - 1px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #9BF0C9;
+  box-shadow: 0 0 8px rgba(116, 232, 183, .5);
+}
 .hero-title__line--final {
   position: relative;
   padding-bottom: .075em;
