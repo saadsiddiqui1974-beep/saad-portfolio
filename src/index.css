@@ -30,22 +30,30 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  /* Muted sage-grey light theme: comfortable contrast, no stark white */
-  --bg: #DDE4DC;
-  --bg-elevated: #D3DDD2;
-  --surface: #E3E9E1;
-  --surface-high: #D8E2D7;
-  --ink: #3A4A3F;
-  --ink-strong: #1B2A20;
-  --muted: #5E7063;
-  --muted-dim: #77877B;
-  --line: rgba(35, 60, 42, 0.16);
-  --line-strong: rgba(35, 60, 42, 0.25);
+  /* Intentionally deeper sage-grey: visibly tinted, never near-white */
+  --bg: #CDD7CE;
+  --bg-elevated: #C4D0C6;
+  --surface: #D5DED5;
+  --surface-high: #CBD7CC;
+  --ink: #39483D;
+  --ink-strong: #1A2920;
+  --muted: #586B5D;
+  --muted-dim: #718275;
+  --line: rgba(35, 60, 42, 0.18);
+  --line-strong: rgba(35, 60, 42, 0.27);
   --blue: #168653;
   --blue-bright: #219B68;
   --violet: #398D68;
-  --nav-surface: rgba(221, 228, 220, 0.94);
-  --card-glow: rgba(23, 139, 90, 0.055);
+  --nav-surface: rgba(205, 215, 206, 0.97);
+  --card-glow: rgba(23, 139, 90, 0.045);
+}
+
+/* Explicitly tint page roots as well as token-driven sections */
+html[data-theme='light'],
+html[data-theme='light'] body,
+html[data-theme='light'] #root,
+html[data-theme='light'] .site-shell {
+  background-color: #CDD7CE;
 }
 
 *,
@@ -106,7 +114,7 @@ img, svg { display: block; }
 .hero { position: relative; min-height: max(760px, 100svh); display: flex; align-items: center; isolation: isolate; overflow: hidden; padding: 104px 0 100px; background: radial-gradient(ellipse at 79% 46%, rgba(47, 135, 92, 0.21), transparent 38%), radial-gradient(ellipse at 95% 89%, rgba(56, 132, 91, 0.12), transparent 27%), var(--bg); }
 .hero-grid { position: absolute; z-index: -2; inset: 0; opacity: .45; background-image: linear-gradient(rgba(164, 217, 191, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(164, 217, 191, 0.045) 1px, transparent 1px); background-size: 73px 73px; mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 76%, transparent); }
 .hero-noise { position: absolute; z-index: -1; inset: 0; opacity: .14; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"); }
-:root[data-theme='light'] .hero { background: radial-gradient(ellipse at 80% 42%, rgba(83, 187, 130, 0.10), transparent 39%), radial-gradient(ellipse at 92% 88%, rgba(121, 186, 143, 0.07), transparent 28%), var(--bg); }
+:root[data-theme='light'] .hero { background: radial-gradient(ellipse at 80% 42%, rgba(83, 187, 130, 0.075), transparent 39%), radial-gradient(ellipse at 92% 88%, rgba(121, 186, 143, 0.045), transparent 28%), var(--bg); }
 :root[data-theme='light'] .hero-grid { opacity: .32; }
 .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(380px, .94fr); align-items: center; gap: 28px; padding-top: 30px; }
 .hero-copy { position: relative; z-index: 2; }
