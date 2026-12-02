@@ -1086,3 +1086,97 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 @media (prefers-reduced-motion: reduce) {
   .loader-mark__orbit, .loader-mark::after { animation: none !important; }
 }
+
+
+/* Portfolio-wide interaction polish — keeps layout, copy and palette intact */
+.brand-mark,
+.brand-mark-svg,
+.brand-wordmark,
+.nav-link,
+.header-contact,
+.theme-toggle,
+.menu-toggle,
+.button,
+.text-link,
+.profile-principle,
+.service-card,
+.service-icon,
+.project-card,
+.project-expand,
+.contact-method,
+.contact-method__icon,
+.contact-placeholder,
+.footer-nav-block nav a,
+.footer-top-link,
+.footer-bottom > a,
+.mobile-nav-link {
+  -webkit-tap-highlight-color: transparent;
+}
+.brand-mark {
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease;
+}
+.brand-mark-svg { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.brand-wordmark { transition: letter-spacing .3s ease, color .25s ease; }
+.nav-link { transition: color .25s ease, opacity .25s ease; }
+.header-contact { transition: border-color .28s ease, color .28s ease, background .28s ease, box-shadow .3s ease; }
+.theme-toggle svg,
+.menu-toggle svg { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.button {
+  transition: border .28s ease, background .28s ease, color .28s ease, box-shadow .3s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.button:active,
+.header-contact:active,
+.theme-toggle:active,
+.menu-toggle:active,
+.project-expand:active,
+.footer-top-link:active {
+  transform: scale(.97);
+}
+.service-card { transition: background .32s ease, transform .32s cubic-bezier(.2,.8,.2,1), border-color .3s ease; }
+.service-icon { transition: border .28s ease, transform .32s cubic-bezier(.2,.8,.2,1), color .25s ease, background .28s ease; }
+.project-card { transform-origin: center center; }
+.project-expand svg { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.project-expand:hover svg { transform: rotate(45deg); }
+.contact-method { transition: background .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2,.8,.2,1); }
+.contact-method__icon { transition: color .28s ease, border-color .28s ease, background .28s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+.contact-placeholder { transition: border-color .25s ease, color .25s ease, background .25s ease; }
+.footer-nav-block nav a { transition: color .25s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+.footer-top-link { transition: color .25s ease, border-color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.mobile-nav-link { transition: color .25s ease, background .25s ease, padding .25s cubic-bezier(.2,.8,.2,1); }
+.mobile-nav-link svg { transition: transform .25s cubic-bezier(.2,.8,.2,1), color .25s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand-mark {
+    transform: translateY(-2px) rotate(-3deg);
+    box-shadow: 0 0 0 4px var(--card-glow), 0 9px 24px rgba(54, 185, 130, .13);
+  }
+  .brand:hover .brand-mark-svg { transform: scale(1.045); }
+  .brand:hover .brand-wordmark { letter-spacing: .155em; }
+  .theme-toggle:hover svg { transform: rotate(22deg) scale(1.08); }
+  .menu-toggle:hover svg { transform: rotate(-8deg) scale(1.05); }
+  .header-contact:hover { box-shadow: 0 7px 24px var(--card-glow); }
+  .service-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .service-card:hover .service-icon { transform: translateY(-3px) rotate(-3deg); color: var(--blue-bright); background: var(--card-glow); }
+  .project-card:hover { transform: translateY(-6px); }
+  .project-card:hover .project-art__frame { transition-duration: .6s; }
+  .contact-method:hover {
+    transform: translateX(3px);
+    background: color-mix(in srgb, var(--surface) 48%, transparent);
+    border-color: var(--line-strong);
+  }
+  .contact-method:hover .contact-method__icon { transform: translateY(-2px) scale(1.04); color: var(--blue-bright); background: var(--card-glow); }
+  .footer-nav-block nav a:hover { transform: translateX(2px); }
+  .footer-top-link:hover { box-shadow: 0 8px 22px var(--card-glow); }
+  .mobile-nav-link:hover { padding-left: 8px; }
+  .mobile-nav-link:hover svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark, .brand-mark-svg, .brand-wordmark, .nav-link, .header-contact,
+  .theme-toggle, .menu-toggle, .button, .text-link, .profile-principle,
+  .service-card, .service-icon, .project-card, .project-expand,
+  .contact-method, .contact-method__icon, .contact-placeholder,
+  .footer-nav-block nav a, .footer-top-link, .footer-bottom > a,
+  .mobile-nav-link, .mobile-nav-link svg {
+    transition: none !important;
+  }
+}
