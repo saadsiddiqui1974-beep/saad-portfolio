@@ -173,6 +173,22 @@ export function HeroSection({ reduceMotion }) {
             <span className="hero-title__line hero-title__line--accent">EXPERIENCES<span className="hero-title__period">.</span></span>
           </motion.h1>
           <motion.div
+            className="hero-craftline"
+            initial={reduceMotion ? false : { opacity: 0, x: -14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.23, ease: easeOut }}
+            aria-label="Craft, code, and thoughtful digital experiences"
+          >
+            <span className="hero-craftline__index">01</span>
+            <span className="hero-craftline__rule" aria-hidden="true"><i /></span>
+            <span className="hero-craftline__words">
+              <span>CRAFT WITH INTENT</span>
+              <span>CODE WITH CLARITY</span>
+              <span>DETAIL THAT MATTERS</span>
+            </span>
+            <span className="hero-craftline__spark" aria-hidden="true">✳</span>
+          </motion.div>
+          <motion.div
             className="hero-intro"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
