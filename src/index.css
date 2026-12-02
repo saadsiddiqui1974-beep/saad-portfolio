@@ -1592,3 +1592,41 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 @media (prefers-reduced-motion: reduce) {
   .hero-specialties b, .hero-specialties__step { transition: none; }
 }
+
+
+/* Hero typography: controlled width, existing font, cleaner editorial scale */
+.hero h1 {
+  max-width: 100%;
+  font-size: clamp(48px, 6.15vw, 88px);
+  line-height: .94;
+  letter-spacing: -.058em;
+}
+.hero-title__line {
+  white-space: nowrap;
+}
+.hero-title__line:first-child {
+  letter-spacing: -.045em;
+}
+.hero-title__line--outline {
+  letter-spacing: -.025em;
+}
+.hero-title__line--accent {
+  letter-spacing: -.065em;
+}
+.hero-intro {
+  max-width: 430px;
+}
+.hero-intro p {
+  max-width: 420px;
+}
+@media (max-width: 680px) {
+  .hero h1 {
+    font-size: clamp(39px, 10.2vw, 64px);
+    line-height: .96;
+    letter-spacing: -.065em;
+  }
+  .hero-intro,
+  .hero-intro p {
+    max-width: 100%;
+  }
+}
