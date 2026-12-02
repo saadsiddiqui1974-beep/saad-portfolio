@@ -447,7 +447,7 @@ export function SkillsSection({ reduceMotion }) {
                   className={`skills-orbit-node skills-orbit-node--${skill.symbol.toLowerCase().replace(/[^a-z0-9]/g, '')}${isActive ? ' is-active' : ''}`}
                   key={skill.name}
                   type="button"
-                  style={{ '--orbit-angle': `${angle}deg`, '--orbit-index': index }}
+                  style={{ '--orbit-angle': `${angle}deg`, '--orbit-counter-angle': `${-angle}deg`, '--orbit-radius': 'clamp(125px, 19vw, 220px)', '--orbit-index': index }}
                   aria-label={`Show ${skill.name} skill details`}
                   aria-pressed={isActive}
                   onClick={() => setActiveSkill(isActive ? null : skill.name)}
