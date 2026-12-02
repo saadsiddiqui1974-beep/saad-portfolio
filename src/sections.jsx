@@ -447,7 +447,7 @@ export function SkillsSection({ reduceMotion }) {
             <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
             <p>Click a technology logo. Its purpose and details will stay in the centre until you select another.</p>
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
-          </div>
+          </motion.div>
           <motion.div className="skills-orbit-stage" aria-label="Interactive skills orbit" {...reveal(reduceMotion, 0.18)}>
             <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
             <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
@@ -475,7 +475,7 @@ export function SkillsSection({ reduceMotion }) {
               </button>
             })}
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
