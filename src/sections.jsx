@@ -168,9 +168,9 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.14, ease: easeOut }}
           >
-            <span className="hero-title__line">I MAKE</span>
-            <span className="hero-title__line hero-title__line--outline">DIGITAL</span>
-            <span className="hero-title__line hero-title__line--accent">FEEL HUMAN<span className="hero-title__period">.</span></span>
+            <span className="hero-title__line">BUILT FOR PEOPLE.</span>
+            <span className="hero-title__line hero-title__line--outline">NOT JUST</span>
+            <span className="hero-title__line hero-title__line--accent">PIXELS<span className="hero-title__period">.</span></span>
           </motion.h1>
           <motion.div
             className="hero-specialties"
@@ -178,7 +178,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.22, ease: easeOut }}
           >
-            <span className="hero-specialties__step">THOUGHT</span><b aria-hidden="true">→</b><span className="hero-specialties__step">CRAFT</span><b aria-hidden="true">→</b><span className="hero-specialties__step">LIVE</span>
+            <span className="hero-specialties__step">IDEA</span><b aria-hidden="true">↗</b><span className="hero-specialties__step">DETAIL</span><b aria-hidden="true">↗</b><span className="hero-specialties__step">IMPACT</span>
           </motion.div>
           <motion.div
             className="hero-intro"
@@ -186,7 +186,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>I build websites with personality—clear, responsive, and carefully made beneath the surface. The goal is simple: make every visit feel effortless and worth remembering.</p>
+            <p>I care about what happens after the page loads: the little interactions, the clarity, and the feeling that someone actually thought this through. That’s the difference I build into every website.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
