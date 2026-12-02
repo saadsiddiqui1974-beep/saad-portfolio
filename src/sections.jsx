@@ -551,20 +551,20 @@ export function Footer() {
           <div className="footer-brand-block">
             <a className="brand footer-brand" href="#home" aria-label="Saad Developer, back to home"><span className="brand-mark" aria-hidden="true">
             <svg className="brand-mark-svg" viewBox="0 0 40 40" fill="none">
-              <rect x="1" y="1" width="38" height="38" rx="11" fill="#101421" stroke="url(#saadMarkBorder)" strokeWidth="1.2" />
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="#080D0B" stroke="url(#saadMarkBorder)" strokeWidth="1.2" />
               <defs>
                 <linearGradient id="saadMarkBorder" x1="3" y1="2" x2="37" y2="38" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#9CB3FF" />
-                  <stop offset="0.55" stopColor="#647FEA" />
-                  <stop offset="1" stopColor="#B39AFF" />
+                  <stop stopColor="#75E4B5" />
+                  <stop offset="0.55" stopColor="#36B982" />
+                  <stop offset="1" stopColor="#A0E8C5" />
                 </linearGradient>
                 <linearGradient id="saadMarkLetter" x1="12" y1="9" x2="29" y2="32" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#FFFFFF" />
-                  <stop offset="1" stopColor="#BFCBFF" />
+                  <stop stopColor="#F3FAF5" />
+                  <stop offset="1" stopColor="#C8F5DC" />
                 </linearGradient>
               </defs>
               <path d="M27.4 13.1C25.2 10.9 22.7 9.8 19.6 9.8C14.8 9.8 11.5 12.6 11.5 16.5C11.5 19.9 13.7 21.6 18.2 22.8L21.5 23.7C23.8 24.3 24.8 25.2 24.8 26.7C24.8 28.6 22.9 29.8 20 29.8C16.7 29.8 13.9 28.4 11.5 26.1" stroke="url(#saadMarkLetter)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M27.2 27.2L29.4 29.4" stroke="#9DABFF" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M27.2 27.2L29.4 29.4" stroke="#65DDA8" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
           </span><span className="brand-wordmark">SAAD <span>DEVELOPER</span></span></a>
             <p>Thoughtful websites.<br />Made with intention.</p>
