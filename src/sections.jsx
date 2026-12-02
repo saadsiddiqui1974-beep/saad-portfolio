@@ -396,68 +396,65 @@ export function ProjectsSection({ reduceMotion }) {
   )
 }
 
+const skillDetails = {
+  HTML: 'Semantic structure for accessible pages.',
+  CSS: 'Responsive layouts, styling, and visual polish.',
+  JavaScript: 'Interactive behaviour and dynamic features.',
+  React: 'Reusable components and interactive interfaces.',
+  'Tailwind CSS': 'Consistent utility-first styling.',
+  'Responsive Web Design': 'Layouts that adapt across screen sizes.',
+  Java: 'Object-oriented programming and backend logic.',
+  'Spring Boot': 'Backend services and REST APIs.',
+  Shopify: 'Store setup, products, and collections.',
+  'Shopify Theme Customization': 'Custom storefront sections and theme styling.',
+}
+function SkillLogo({ skill, large = false }) {
+  const size = large ? 38 : 28
+  if (skill.name === 'React') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.8"><ellipse cx="20" cy="20" rx="17" ry="6.8"/><ellipse cx="20" cy="20" rx="17" ry="6.8" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.8" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
+  if (skill.name === 'HTML' || skill.name === 'CSS') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M7 3h26l-3 30H10z"/><text x="20" y="25" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--surface)">{skill.name === 'HTML' ? '5' : '3'}</text></svg>
+  if (skill.name === 'JavaScript') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill="#E8C84A"/><text x="31" y="31" textAnchor="end" fontSize="19" fontWeight="800" fill="#22251F">JS</text></svg>
+  if (skill.name.startsWith('Shopify')) return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M11 13h18l3 23H8z" fill="#83B56A"/><path d="M15 14c0-8 10-8 10 0" fill="none" stroke="currentColor" strokeWidth="2.4"/><text x="20" y="28" textAnchor="middle" fontSize="12" fontWeight="800" fill="#173C28">S</text></svg>
+  return <span className={\`skills-logo-text skills-logo-text--\${skill.symbol.toLowerCase().replace(/[^a-z0-9]/g, '')}\`}>{skill.symbol}</span>
+}
 export function SkillsSection({ reduceMotion }) {
   const [activeSkill, setActiveSkill] = useState(null)
-  const orbitSkills = skills
-  const selected = activeSkill ? orbitSkills.find((skill) => skill.name === activeSkill) : null
-
+  const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
   return (
     <section className="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
       <div className="container">
-        <SectionHeading
-          index="04"
-          eyebrow="TOOLS OF THE TRADE"
-          title={<>A versatile toolkit<br /><span>for the modern web.</span></>}
-          description="Explore the technologies I use to shape, build, and refine digital experiences."
-          reduceMotion={reduceMotion}
-          headingId="skills-title"
-        />
+        <SectionHeading index="04" eyebrow="TOOLS OF THE TRADE" title={<>A versatile toolkit<br /><span>for the modern web.</span></>} description="Explore the technologies I use to shape, build, and refine digital experiences." reduceMotion={reduceMotion} headingId="skills-title" />
         <div className="skills-orbit-layout">
           <div className="skills-orbit-copy">
             <span className="eyebrow"><span className="eyebrow-mark">✳</span> MY WORKING TOOLKIT</span>
             <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
-            <p>Tap or hover a technology around the orbit to learn where it fits in my workflow.</p>
+            <p>Click a technology logo. Its purpose and details will stay in the centre until you select another.</p>
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </div>
           <div className="skills-orbit-stage" aria-label="Interactive skills orbit">
             <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
             <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
-            <div className="skills-orbit-center" aria-live="polite">
-              {selected ? (
-                <>
-                  <span className="skills-orbit-center__symbol">{selected.symbol}</span>
-                  <strong>{selected.name}</strong>
-                  <span>{selected.group}</span>
-                  <button type="button" onClick={() => setActiveSkill(null)}>RESET ORBIT <ArrowRight size={12} /></button>
-                </>
-              ) : (
-                <>
-                  <span className="skills-orbit-center__spark"><Asterisk size={27} /></span>
-                  <strong>MY SKILLS</strong>
-                  <span>SELECT A TECHNOLOGY</span>
-                </>
-              )}
-            </div>
             <div className="skills-orbit-rotor" aria-hidden="true" />
-            {orbitSkills.map((skill, index) => {
-              const angle = (360 / orbitSkills.length) * index
+            <div className={\`skills-orbit-center\${selected ? ' is-selected' : ''}\`} aria-live="polite">
+              {selected ? <>
+                <span className="skills-orbit-center__logo"><SkillLogo skill={selected} large /></span>
+                <strong>{selected.name}</strong><span className="skills-orbit-center__group">{selected.group}</span>
+                <p>{skillDetails[selected.name]}</p>
+                <button type="button" onClick={() => setActiveSkill(null)}>CLEAR SELECTION <ArrowRight size={12} /></button>
+              </> : <>
+                <span className="skills-orbit-center__spark"><Asterisk size={27} /></span>
+                <strong>MY SKILLS</strong><span className="skills-orbit-center__group">CLICK A LOGO</span>
+                <p>Choose a technology around the orbit.</p>
+              </>}
+            </div>
+            {skills.map((skill, index) => {
+              const angle = (360 / skills.length) * index
               const isActive = activeSkill === skill.name
-              return (
-                <button
-                  className={`skills-orbit-node skills-orbit-node--${skill.symbol.toLowerCase().replace(/[^a-z0-9]/g, '')}${isActive ? ' is-active' : ''}`}
-                  key={skill.name}
-                  type="button"
-                  style={{ '--orbit-angle': `${angle}deg`, '--orbit-counter-angle': `${-angle}deg`, '--orbit-radius': 'clamp(125px, 19vw, 220px)', '--orbit-index': index }}
-                  aria-label={`Show ${skill.name} skill details`}
-                  aria-pressed={isActive}
-                  onClick={() => setActiveSkill(isActive ? null : skill.name)}
-                  onMouseEnter={() => setActiveSkill(skill.name)}
-                  onFocus={() => setActiveSkill(skill.name)}
-                >
-                  <span className="skills-orbit-node__glyph">{skill.symbol}</span>
-                  <span className="skills-orbit-node__label">{skill.name}</span>
-                </button>
-              )
+              return <button className={\`skills-orbit-node\${isActive ? ' is-active' : ''}\`} key={skill.name} type="button"
+                style={{ '--orbit-angle': \`\${angle}deg\`, '--orbit-counter-angle': \`\${-angle}deg\`, '--orbit-radius': 'clamp(118px, 18vw, 205px)' }}
+                aria-label={\`Show \${skill.name} details\`} aria-pressed={isActive}
+                onClick={() => setActiveSkill(skill.name)} onFocus={() => setActiveSkill(skill.name)}>
+                <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
+              </button>
             })}
           </div>
         </div>
