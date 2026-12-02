@@ -1853,3 +1853,23 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
   background: transparent !important;
 }
 .hero-title__line--final::after { pointer-events: none; }
+
+
+/* Hero final word: stable solid rendering, with normal selectable text */
+.hero-title__line--final {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-clip: initial !important;
+  -webkit-background-clip: initial !important;
+  color: #79E5B5 !important;
+  -webkit-text-fill-color: #79E5B5 !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+.hero-title__line--final::selection,
+.hero-title__line--final *::selection {
+  background: rgba(121, 229, 181, 0.18) !important;
+  color: #E9FFF4 !important;
+  -webkit-text-fill-color: #E9FFF4 !important;
+}
