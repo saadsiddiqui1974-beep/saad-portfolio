@@ -483,7 +483,7 @@ export function SkillsSection({ reduceMotion }) {
               const angle = (360 / skills.length) * index
               const isActive = activeSkill === skill.name
               return <button className={"skills-orbit-node" + (isActive ? " is-active" : "")} key={skill.name} type="button"
-                style={{ "--orbit-angle": angle + "deg", "--orbit-counter-angle": (-angle) + "deg", "--orbit-radius": "clamp(118px, 18vw, 205px)", "--orbit-delay": (-index * 4.8) + "s" }}
+                style={{ "--orbit-angle": angle + "deg", "--orbit-counter-angle": (-angle) + "deg", "--orbit-radius": "clamp(118px, 18vw, 205px)" }}
                 aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"} aria-pressed={isActive}
                 onClick={() => chooseSkill(skill.name)}>
                 <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
