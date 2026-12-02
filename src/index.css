@@ -720,7 +720,7 @@ html[data-theme='light'] .custom-cursor-hover .cursor-ring {
 .skills-orbit-node--3 .skills-orbit-node__glyph { color: #649cef; font-size: 19px; }
 .skills-orbit-node--r .skills-orbit-node__glyph { color: #6cc9ef; font-size: 21px; }
 .skills-orbit-node--j .skills-orbit-node__glyph { color: #dfbf62; font-size: 18px; }
-@keyframes skillsOrbitTravel { from { transform: rotate(var(--orbit-angle)) translateY(var(--orbit-radius)); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)) translateY(var(--orbit-radius)); } }
+@keyframes skillsOrbitTravel { from { transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)) translateY(calc(-1 * var(--orbit-radius))); } }
 @keyframes skillsOrbitCounter { from { transform: rotate(var(--orbit-counter-angle)); } to { transform: rotate(calc(var(--orbit-counter-angle) - 360deg)); } }
 @keyframes orbitRotorSpin { to { transform: rotate(360deg); } }
 html[data-theme='light'] .skills-orbit-node { box-shadow: 0 7px 23px rgba(35, 55, 40, .12); }
