@@ -186,7 +186,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), reduceMotion ? 80 : 780)
+    const timer = window.setTimeout(() => setLoading(false), reduceMotion ? 80 : 1280)
     return () => window.clearTimeout(timer)
   }, [reduceMotion])
 
