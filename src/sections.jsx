@@ -182,9 +182,9 @@ export function HeroSection({ reduceMotion }) {
             <span className="hero-craftline__index">01</span>
             <span className="hero-craftline__rule" aria-hidden="true"><i /></span>
             <span className="hero-craftline__words">
-              <span>CRAFT WITH INTENT</span>
-              <span>CODE WITH CLARITY</span>
-              <span>DETAIL THAT MATTERS</span>
+              <span>THOUGHTFUL INTERFACES</span>
+              <span>CLEAN, CONSIDERED CODE</span>
+              <span>BUILT FOR REAL PEOPLE</span>
             </span>
             <span className="hero-craftline__spark" aria-hidden="true">✳</span>
           </motion.div>
@@ -194,7 +194,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>Hey, I’m <strong>Saad</strong> — a web developer shaping thoughtful ideas into clear, engaging experiences for the web.</p>
+            <p>I build modern websites that feel clear, work smoothly, and turn good ideas into useful digital experiences — with care in every detail.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
@@ -206,9 +206,9 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.56 }}
           >
-            <span>DESIGN-MINDED. DETAIL-DRIVEN.</span>
+            <span>THOUGHTFUL DESIGN. SOLID CODE.</span>
             <span className="hero-footnote__divider" />
-            <span>BUILT FOR THE REAL WORLD.</span>
+            <span>MADE TO WORK IN THE REAL WORLD.</span>
           </motion.div>
         </div>
         <HeroVisual reduceMotion={reduceMotion} visualStyle={visualStyle} />
