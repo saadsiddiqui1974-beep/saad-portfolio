@@ -1380,3 +1380,38 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
     height: 25px;
   }
 }
+
+/* Keep orbit nodes evenly spaced; angle is already individualized in JSX */
+.skills-orbit-node,
+.skills-orbit-node__glyph {
+  animation-delay: 0s !important;
+}
+.skills-orbit-node__glyph svg {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 84% !important;
+  max-height: 84% !important;
+  flex-shrink: 0;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.skills-orbit-node__glyph .skills-logo-text {
+  display: inline-grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 27px;
+  min-height: 27px;
+  align-items: center;
+  justify-items: center;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: #f3f8f4;
+  background: #2c7655;
+  font: 800 10px/1 var(--font-mono);
+  letter-spacing: -.04em;
+}
+.skills-orbit-node__glyph .skills-logo-text--tw { color: #55c7e8; background: #17313b; }
+.skills-orbit-node__glyph .skills-logo-text--sb { color: #8bcf91; background: #183b2b; }
+.skills-orbit-node__glyph .skills-logo-text--j { color: #f2d16b; background: #333024; }
+.skills-orbit-node__glyph .skills-logo-text--s { color: #d9f0d2; background: #234c35; }
