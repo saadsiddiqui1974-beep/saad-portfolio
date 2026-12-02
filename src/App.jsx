@@ -85,17 +85,50 @@ function CursorFollower({ enabled }) {
 }
 
 function LoadingScreen({ reduceMotion }) {
+  const instant = reduceMotion
   return (
     <motion.div
       className="loader-screen"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.01 : 0.42, ease: 'easeInOut' } }}
+      exit={instant
+        ? { opacity: 0, transition: { duration: 0.08 } }
+        : { clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.62, ease: [0.76, 0, 0.24, 1] } }}
       role="status"
       aria-label="Loading portfolio"
     >
-      <div className="loader-mark" aria-hidden="true"><span>S</span></div>
-      <div className="loader-name">SAAD <span>DEVELOPER</span></div>
-      {!reduceMotion && <Loader2 className="loader-spin" size={16} aria-hidden="true" />}
+      <motion.div
+        className="loader-mark"
+        initial={instant ? false : { opacity: 0, scale: 0.68, rotate: -14, y: 14 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+        transition={{ duration: instant ? 0.01 : 0.72, ease: [0.16, 1, 0.3, 1] }}
+        aria-hidden="true"
+      >
+        <span>S</span>
+        <i className="loader-mark__orbit" />
+      </motion.div>
+      <motion.div
+        className="loader-name"
+        initial={instant ? false : { opacity: 0, y: 12, letterSpacing: '.28em' }}
+        animate={{ opacity: 1, y: 0, letterSpacing: '.15em' }}
+        transition={{ delay: instant ? 0 : 0.2, duration: instant ? 0.01 : 0.55, ease: 'easeOut' }}
+      >
+        SAAD <span>DEVELOPER</span>
+      </motion.div>
+      <motion.p
+        className="loader-tagline"
+        initial={instant ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: instant ? 0 : 0.36, duration: instant ? 0.01 : 0.4 }}
+      >
+        DESIGNING · BUILDING · SHIPPING
+      </motion.p>
+      <div className="loader-track" aria-hidden="true">
+        <motion.span
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: instant ? 0.01 : 0.92, delay: instant ? 0 : 0.12, ease: [0.65, 0, 0.35, 1] }}
+        />
+      </div>
     </motion.div>
   )
 }
