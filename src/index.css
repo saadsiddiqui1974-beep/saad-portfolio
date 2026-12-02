@@ -1630,3 +1630,98 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
     max-width: 100%;
   }
 }
+
+
+/* Final hero art direction: confident type hierarchy, clear offer, no new fonts */
+.hero-copy { max-width: 100%; }
+.hero-eyebrow { margin-bottom: 25px; letter-spacing: .14em; }
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 100%;
+  font-size: clamp(62px, 6.8vw, 94px);
+  line-height: .91;
+  letter-spacing: -.075em;
+}
+.hero-title__line { display: block; white-space: nowrap; }
+.hero-title__line--lead {
+  font-size: .88em;
+  letter-spacing: -.07em;
+}
+.hero-title__line--italic {
+  margin: .025em 0 -.015em .035em;
+  color: var(--ink-strong);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .91em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.085em;
+  line-height: .99;
+}
+.hero-title__line--final {
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: -.085em;
+  background: linear-gradient(100deg, #62DDA9 0%, #36C98A 56%, #A0E8C5 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.hero-title__line--final .hero-title__period { color: var(--ink-strong); }
+.hero-specialties {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 25px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  width: min(100%, 390px);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .11em;
+}
+.hero-specialties b {
+  color: var(--blue-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+}
+.hero-intro { margin-top: 20px; max-width: 420px; }
+.hero-intro p {
+  max-width: 410px;
+  font-size: 15px;
+  line-height: 1.72;
+  letter-spacing: -.015em;
+}
+@media (min-width: 1200px) {
+  .hero h1 { font-size: clamp(82px, 7vw, 102px); }
+}
+@media (max-width: 900px) {
+  .hero h1 { font-size: clamp(58px, 7.2vw, 78px); }
+}
+@media (max-width: 680px) {
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero h1 {
+    font-size: clamp(53px, 13vw, 76px);
+    line-height: .92;
+    letter-spacing: -.08em;
+  }
+  .hero-title__line--lead { font-size: .84em; }
+  .hero-title__line--italic { font-size: .9em; }
+  .hero-title__line--final { font-size: 1.08em; }
+  .hero-specialties {
+    width: min(100%, 350px);
+    gap: 8px;
+    margin-top: 21px;
+    padding-top: 12px;
+    font-size: 8px;
+    letter-spacing: .065em;
+  }
+  .hero-intro { margin-top: 17px; }
+  .hero-intro p { font-size: 14px; line-height: 1.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title__line--final { transition: none; }
+}
