@@ -178,7 +178,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.22, ease: easeOut }}
           >
-            <span>WEB DEVELOPMENT</span><i aria-hidden="true" /> <span>SHOPIFY STORES</span><i aria-hidden="true" /> <span>RESPONSIVE UI</span>
+            <span className="hero-specialties__step">IDEA</span><b aria-hidden="true">→</b><span className="hero-specialties__step">INTERFACE</span><b aria-hidden="true">→</b><span className="hero-specialties__step">LIVE ON THE WEB</span>
           </motion.div>
           <motion.div
             className="hero-intro"
@@ -186,7 +186,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>I build responsive websites and Shopify storefronts with clean interfaces, dependable functionality, and a clear path for visitors.</p>
+            <p>I enjoy turning the messy middle of an idea into something real: a crisp interface, thoughtful interactions, and a website that works wherever it’s opened.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
