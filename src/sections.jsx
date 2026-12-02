@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown,
@@ -441,7 +441,17 @@ function SkillLogo({ skill, large = false }) {
 }
 export function SkillsSection({ reduceMotion }) {
   const [activeSkill, setActiveSkill] = useState(null)
+  const resetTimer = useRef(null)
   const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
+
+  useEffect(() => {
+    if (!activeSkill) return undefined
+    resetTimer.current = window.setTimeout(() => setActiveSkill(null), 5000)
+    return () => window.clearTimeout(resetTimer.current)
+  }, [activeSkill])
+
+  const chooseSkill = (name) => setActiveSkill((current) => current === name ? null : name)
+
   return (
     <section className="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
       <div className="container">
@@ -450,19 +460,19 @@ export function SkillsSection({ reduceMotion }) {
           <motion.div className="skills-orbit-copy" {...reveal(reduceMotion, 0.08)}>
             <span className="eyebrow"><span className="eyebrow-mark">✳</span> MY WORKING TOOLKIT</span>
             <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
-            <p>Click a technology logo. Its purpose and details will stay in the centre until you select another.</p>
+            <p>Click a technology logo to explore it. Select it again to return to the overview.</p>
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </motion.div>
           <motion.div className="skills-orbit-stage" aria-label="Interactive skills orbit" {...reveal(reduceMotion, 0.18)}>
             <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
             <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
             <div className="skills-orbit-rotor" aria-hidden="true" />
-            <div className={`skills-orbit-center${selected ? ' is-selected' : ''}`} aria-live="polite">
+            <div className={"skills-orbit-center" + (selected ? " is-selected" : "")} aria-live="polite">
               {selected ? <>
                 <span className="skills-orbit-center__logo"><SkillLogo skill={selected} large /></span>
                 <strong>{selected.name}</strong><span className="skills-orbit-center__group">{selected.group}</span>
                 <p>{skillDetails[selected.name]}</p>
-                <button type="button" onClick={() => setActiveSkill(null)}>CLEAR SELECTION <ArrowRight size={12} /></button>
+                <button type="button" onClick={() => setActiveSkill(null)}>BACK TO MY SKILLS <ArrowRight size={12} /></button>
               </> : <>
                 <span className="skills-orbit-center__spark"><Asterisk size={27} /></span>
                 <strong>MY SKILLS</strong><span className="skills-orbit-center__group">CLICK A LOGO</span>
@@ -472,10 +482,10 @@ export function SkillsSection({ reduceMotion }) {
             {skills.map((skill, index) => {
               const angle = (360 / skills.length) * index
               const isActive = activeSkill === skill.name
-              return <button className={`skills-orbit-node${isActive ? ' is-active' : ''}`} key={skill.name} type="button"
-                style={{ '--orbit-angle': `${angle}deg`, '--orbit-counter-angle': `${-angle}deg`, '--orbit-radius': 'clamp(118px, 18vw, 205px)' }}
-                aria-label={`Show ${skill.name} details`} aria-pressed={isActive}
-                onClick={() => setActiveSkill(skill.name)} onFocus={() => setActiveSkill(skill.name)}>
+              return <button className={"skills-orbit-node" + (isActive ? " is-active" : "")} key={skill.name} type="button"
+                style={{ "--orbit-angle": angle + "deg", "--orbit-counter-angle": (-angle) + "deg", "--orbit-radius": "clamp(118px, 18vw, 205px)", "--orbit-delay": (-index * 4.8) + "s" }}
+                aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"} aria-pressed={isActive}
+                onClick={() => chooseSkill(skill.name)}>
                 <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
               </button>
             })}
