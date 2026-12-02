@@ -899,3 +899,96 @@ html[data-theme='light'] .skills-orbit-center { box-shadow: 0 18px 48px rgba(35,
     transition: none !important;
   }
 }
+
+
+/* Contact section palette sync — keep this change local to Contact */
+.contact-section {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 80% 53%, rgba(54, 185, 130, .16), transparent 37%),
+    radial-gradient(ellipse at 4% 89%, rgba(54, 185, 130, .10), transparent 36%),
+    var(--bg);
+}
+.contact-section::before {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--blue-bright) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--blue-bright) 7%, transparent) 1px, transparent 1px);
+}
+.contact-orb {
+  border-color: color-mix(in srgb, var(--blue-bright) 15%, transparent);
+  box-shadow: 0 0 110px color-mix(in srgb, var(--blue) 10%, transparent),
+    inset 0 0 100px color-mix(in srgb, var(--blue) 7%, transparent);
+}
+.contact-orb--two { border-color: color-mix(in srgb, var(--blue-bright) 17%, transparent); }
+.section-heading--invert .section-heading__body h2 { color: var(--ink-strong); }
+.section-heading--invert .section-heading__body h2 span { color: var(--muted); }
+.section-heading--invert .section-heading__body > p,
+.section-heading--invert .eyebrow,
+.contact-kicker,
+.contact-copy > p { color: var(--muted); }
+.section-heading--invert .eyebrow-mark {
+  border-color: var(--line-strong);
+  color: var(--blue-bright);
+}
+.section-heading--invert .section-heading__rule { background: var(--line-strong); }
+.contact-methods,
+.contact-method { border-color: var(--line); }
+.contact-method__icon {
+  border-color: var(--line-strong);
+  color: var(--blue-bright);
+  background: var(--card-glow);
+}
+.contact-method strong { color: var(--ink-strong); }
+.contact-method small,
+.contact-placeholder,
+.contact-location { color: var(--muted-dim); }
+.contact-placeholder {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--surface) 35%, transparent);
+}
+.contact-location svg { color: var(--blue); }
+.contact-location i { background: var(--blue); }
+.contact-form {
+  border-color: var(--line-strong);
+  background: linear-gradient(142deg, color-mix(in srgb, var(--surface) 91%, transparent), color-mix(in srgb, var(--bg-elevated) 94%, transparent));
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .15);
+}
+.contact-form__top { border-color: var(--line); color: var(--muted); }
+.contact-form__top span:last-child { color: var(--muted-dim); }
+.form-field label { color: var(--ink); }
+.form-field label span { color: var(--blue-bright); }
+.form-field input,
+.form-field textarea {
+  border-color: var(--line-strong);
+  color: var(--ink-strong);
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: var(--muted-dim); }
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: color-mix(in srgb, var(--blue-bright) 72%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  box-shadow: 0 0 0 3px var(--card-glow);
+}
+.contact-form__bottom p { color: var(--muted); }
+.button--light {
+  color: #082417;
+  background: linear-gradient(115deg, #B7F0D2, #65DDA8 54%, #D0F5E1);
+}
+.button--light:hover {
+  background: linear-gradient(115deg, #D1F7E3, #8CE8BB 54%, #E2FAED);
+  box-shadow: 0 7px 26px rgba(54, 185, 130, .18);
+}
+.form-disclaimer { color: var(--muted-dim); }
+
+html[data-theme='light'] .contact-section {
+  background:
+    radial-gradient(ellipse at 80% 53%, rgba(22, 134, 83, .12), transparent 37%),
+    radial-gradient(ellipse at 4% 89%, rgba(22, 134, 83, .08), transparent 36%),
+    var(--bg);
+}
+html[data-theme='light'] .contact-form {
+  box-shadow: 0 22px 55px rgba(35, 60, 42, .10);
+}
+html[data-theme='light'] .button--light { color: #F3FAF5; }
