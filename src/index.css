@@ -1557,3 +1557,35 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
     line-height: 1.7;
   }
 }
+
+/* Distinctive process signature in the hero; retain existing typeface and palette */
+.hero-specialties {
+  gap: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .075em;
+}
+.hero-specialties b {
+  color: var(--blue-bright);
+  font: 500 12px/1 var(--font-display);
+  opacity: .82;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.hero-specialties__step {
+  position: relative;
+  transition: color .25s ease;
+}
+.hero-copy:hover .hero-specialties__step {
+  color: var(--ink-strong);
+}
+.hero-copy:hover .hero-specialties b {
+  transform: translateX(2px);
+  opacity: 1;
+}
+@media (max-width: 680px) {
+  .hero-specialties { gap: 6px; font-size: 7px; letter-spacing: .035em; }
+  .hero-specialties b { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-specialties b, .hero-specialties__step { transition: none; }
+}
