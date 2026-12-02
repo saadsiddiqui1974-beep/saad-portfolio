@@ -397,6 +397,10 @@ export function ProjectsSection({ reduceMotion }) {
 }
 
 export function SkillsSection({ reduceMotion }) {
+  const [activeSkill, setActiveSkill] = useState(null)
+  const orbitSkills = skills
+  const selected = activeSkill ? orbitSkills.find((skill) => skill.name === activeSkill) : null
+
   return (
     <section className="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
       <div className="container">
@@ -404,34 +408,59 @@ export function SkillsSection({ reduceMotion }) {
           index="04"
           eyebrow="TOOLS OF THE TRADE"
           title={<>A versatile toolkit<br /><span>for the modern web.</span></>}
-          description="The technologies and disciplines I use to think, build, and bring the details together."
+          description="Explore the technologies I use to shape, build, and refine digital experiences."
           reduceMotion={reduceMotion}
           headingId="skills-title"
         />
-        <div className="skills-layout">
-          <div className="skills-intro">
-            <div className="skills-intro__glyph"><Code2 size={29} strokeWidth={1.25} /></div>
-            <span className="eyebrow">CURIOUS BY NATURE</span>
-            <p>I’m interested in how good ideas become useful products. A balanced toolkit helps me think about the whole experience, from the first line of markup to the final responsive detail.</p>
-            <div className="skills-intro__footer"><span>CRAFTED WITH CARE</span><span>↗ KEEP EXPLORING</span></div>
+        <div className="skills-orbit-layout">
+          <div className="skills-orbit-copy">
+            <span className="eyebrow"><span className="eyebrow-mark">✳</span> MY WORKING TOOLKIT</span>
+            <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
+            <p>Tap or hover a technology around the orbit to learn where it fits in my workflow.</p>
+            <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </div>
-          <div className="skills-grid">
-            {skills.map((skill, index) => (
-              <motion.div className="skill-card" key={skill.name} {...reveal(reduceMotion, index * 0.035)}>
-                <span className={`skill-symbol skill-symbol--${skill.symbol.toLowerCase().replace(/[^a-z0-9]/g, '')}`} aria-hidden="true">{skill.symbol}</span>
-                <span className="skill-card__content"><span className="skill-group">{skill.group}</span><strong>{skill.name}</strong></span>
-                <ArrowUpRight className="skill-arrow" size={15} strokeWidth={1.6} aria-hidden="true" />
-              </motion.div>
-            ))}
+          <div className="skills-orbit-stage" aria-label="Interactive skills orbit">
+            <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
+            <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
+            <div className="skills-orbit-center" aria-live="polite">
+              {selected ? (
+                <>
+                  <span className="skills-orbit-center__symbol">{selected.symbol}</span>
+                  <strong>{selected.name}</strong>
+                  <span>{selected.group}</span>
+                  <button type="button" onClick={() => setActiveSkill(null)}>RESET ORBIT <ArrowRight size={12} /></button>
+                </>
+              ) : (
+                <>
+                  <span className="skills-orbit-center__spark"><Asterisk size={27} /></span>
+                  <strong>MY SKILLS</strong>
+                  <span>SELECT A TECHNOLOGY</span>
+                </>
+              )}
+            </div>
+            <div className="skills-orbit-rotor" aria-hidden="true" />
+            {orbitSkills.map((skill, index) => {
+              const angle = (360 / orbitSkills.length) * index
+              const isActive = activeSkill === skill.name
+              return (
+                <button
+                  className={`skills-orbit-node skills-orbit-node--${skill.symbol.toLowerCase().replace(/[^a-z0-9]/g, '')}${isActive ? ' is-active' : ''}`}
+                  key={skill.name}
+                  type="button"
+                  style={{ '--orbit-angle': `${angle}deg`, '--orbit-index': index }}
+                  aria-label={`Show ${skill.name} skill details`}
+                  aria-pressed={isActive}
+                  onClick={() => setActiveSkill(isActive ? null : skill.name)}
+                  onMouseEnter={() => setActiveSkill(skill.name)}
+                  onFocus={() => setActiveSkill(skill.name)}
+                >
+                  <span className="skills-orbit-node__glyph">{skill.symbol}</span>
+                  <span className="skills-orbit-node__label">{skill.name}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
-        <motion.div className="skills-marquee" {...reveal(reduceMotion)} role="group" aria-label="HTML, CSS, JavaScript, React, Java, Spring Boot, Tailwind CSS, Responsive Web Design">
-          {[0, 1].map((copy) => (
-            <div className="skills-marquee__track" aria-hidden={copy === 1} key={copy}>
-              {['HTML', 'CSS', 'JavaScript', 'React', 'Java', 'Spring Boot', 'Tailwind CSS', 'Responsive Design'].map((name) => <span key={name}>{name}<Asterisk size={11} /></span>)}
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   )
