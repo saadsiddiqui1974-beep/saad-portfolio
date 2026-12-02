@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useState, useRef } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown,
   ArrowRight,
@@ -66,7 +66,18 @@ function PrimaryLink({ href, children, secondary = false, reduceMotion }) {
   )
 }
 
-function HeroVisual({ reduceMotion }) {
+function HeroVisual({ reduceMotion, visualStyle }) {
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const rotateY = useSpring(pointerX, { stiffness: 90, damping: 18, mass: 0.7 })
+  const rotateX = useSpring(pointerY, { stiffness: 90, damping: 18, mass: 0.7 })
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    pointerX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 8)
+    pointerY.set(((event.clientY - bounds.top) / bounds.height - 0.5) * -7)
+  }
+  const resetPointer = () => { pointerX.set(0); pointerY.set(0) }
   const orbitTransition = {
     duration: 34,
     ease: 'linear',
@@ -75,7 +86,7 @@ function HeroVisual({ reduceMotion }) {
   }
 
   return (
-    <div className="hero-visual" role="img" aria-label="Abstract motion graphic with a developer console">
+    <motion.div className="hero-visual" style={visualStyle} onPointerMove={handlePointerMove} onPointerLeave={resetPointer} role="img" aria-label="Abstract motion graphic with a developer console">
       <div className="hero-visual__halo" aria-hidden="true" />
       <div className="hero-particles" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
       <motion.div
@@ -99,6 +110,7 @@ function HeroVisual({ reduceMotion }) {
 
       <motion.div
         className="hero-core"
+        style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 1200 }}
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: reduceMotion ? 0.01 : 0.9, delay: reduceMotion ? 0 : 0.2, ease: easeOut }}
@@ -125,13 +137,19 @@ function HeroVisual({ reduceMotion }) {
       <div className="hero-note hero-note--top"><span className="hero-note__line" />THOUGHTFUL BY DESIGN</div>
       <div className="hero-note hero-note--bottom"><Sparkles size={14} strokeWidth={1.6} /> MADE WITH INTENTION</div>
       <div className="hero-coordinate" aria-hidden="true">S / 01<span>•</span> D</div>
-    </div>
+    </motion.div>
   )
 }
 
 export function HeroSection({ reduceMotion }) {
+  const heroRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 86])
+  const visualScale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
+  const visualOpacity = useTransform(scrollYProgress, [0, 0.82, 1], [1, 0.82, 0.12])
+  const visualStyle = reduceMotion ? undefined : { y: visualY, scale: visualScale, opacity: visualOpacity }
   return (
-    <section id="home" className="hero section-anchor" aria-labelledby="hero-title">
+    <section ref={heroRef} id="home" className="hero section-anchor" aria-labelledby="hero-title">
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-noise" aria-hidden="true" />
       <div className="container hero-inner">
@@ -177,7 +195,7 @@ export function HeroSection({ reduceMotion }) {
             <span>BUILT FOR THE REAL WORLD.</span>
           </motion.div>
         </div>
-        <HeroVisual reduceMotion={reduceMotion} />
+        <HeroVisual reduceMotion={reduceMotion} visualStyle={visualStyle} />
       </div>
 
       <a className="scroll-cue" href="#about" aria-label="Scroll to the About section">
