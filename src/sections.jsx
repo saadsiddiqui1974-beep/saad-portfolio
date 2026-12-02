@@ -442,13 +442,13 @@ export function SkillsSection({ reduceMotion }) {
       <div className="container">
         <SectionHeading index="04" eyebrow="TOOLS OF THE TRADE" title={<>A versatile toolkit<br /><span>for the modern web.</span></>} description="Explore the technologies I use to shape, build, and refine digital experiences." reduceMotion={reduceMotion} headingId="skills-title" />
         <div className="skills-orbit-layout">
-          <div className="skills-orbit-copy">
+          <motion.div className="skills-orbit-copy" {...reveal(reduceMotion, 0.08)}>
             <span className="eyebrow"><span className="eyebrow-mark">✳</span> MY WORKING TOOLKIT</span>
             <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
             <p>Click a technology logo. Its purpose and details will stay in the centre until you select another.</p>
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </div>
-          <div className="skills-orbit-stage" aria-label="Interactive skills orbit">
+          <motion.div className="skills-orbit-stage" aria-label="Interactive skills orbit" {...reveal(reduceMotion, 0.18)}>
             <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
             <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
             <div className="skills-orbit-rotor" aria-hidden="true" />
@@ -474,8 +474,8 @@ export function SkillsSection({ reduceMotion }) {
                 <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
               </button>
             })}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )
@@ -586,12 +586,12 @@ export function ContactSection({ reduceMotion }) {
   )
 }
 
-export function Footer() {
+export function Footer({ reduceMotion }) {
   const year = new Date().getFullYear()
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-main">
+        <motion.div className="footer-main" {...reveal(reduceMotion, 0.04)}>
           <div className="footer-brand-block">
             <a className="brand footer-brand" href="#home" aria-label="Saad Developer, back to home"><span className="brand-mark" aria-hidden="true">
             <svg className="brand-mark-svg" viewBox="0 0 40 40" fill="none">
@@ -616,8 +616,8 @@ export function Footer() {
           <div className="footer-nav-block"><span className="footer-label">EXPLORE</span><nav aria-label="Footer navigation">{['About', 'Services', 'Projects', 'Skills', 'Contact'].map((name) => <a href={`#${name.toLowerCase()}`} key={name}>{name}<ArrowUpRight size={12} /></a>)}</nav></div>
           <div className="footer-social-block"><span className="footer-label">AROUND THE WEB</span><p>Social profile links<br />to be added.</p><div className="footer-social-placeholder"><span>GITHUB · ADD PROFILE URL</span><span>LINKEDIN · ADD PROFILE URL</span></div></div>
           <a className="footer-top-link" href="#home" aria-label="Back to top"><ArrowUpRight size={19} /></a>
-        </div>
-        <div className="footer-bottom"><span>© {year} SAAD DEVELOPER</span><span>DESIGNED & BUILT WITH INTENTION <Asterisk size={12} /></span><a href="#home">BACK TO THE TOP <ArrowUpRight size={13} /></a></div>
+        </motion.div>
+        <motion.div className="footer-bottom" {...reveal(reduceMotion, 0.12)}><span>© {year} SAAD DEVELOPER</span><span>DESIGNED & BUILT WITH INTENTION <Asterisk size={12} /></span><a href="#home">BACK TO THE TOP <ArrowUpRight size={13} /></a></motion.div>
       </div>
     </footer>
   )
