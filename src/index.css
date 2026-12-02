@@ -1725,3 +1725,76 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 @media (prefers-reduced-motion: reduce) {
   .hero-title__line--final { transition: none; }
 }
+
+
+/* Hero finish pass — preserve the exact headline and existing font stack */
+.hero h1 {
+  gap: 2px;
+  isolation: isolate;
+}
+.hero-title__line--lead {
+  position: relative;
+  color: var(--ink-strong);
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.025);
+}
+.hero-title__line--italic {
+  position: relative;
+  color: #83E5B9;
+  text-shadow: 0 5px 24px rgba(57, 205, 139, .13);
+  transform: translateX(.045em) rotate(-1.3deg);
+  transform-origin: left center;
+}
+.hero-title__line--final {
+  position: relative;
+  padding-bottom: .075em;
+  background: linear-gradient(112deg,
+    #E8FFF3 0%,
+    #8BE7BB 19%,
+    #39D99A 48%,
+    #A5F0CD 73%,
+    #F0FFF7 100%);
+  background-size: 155% 100%;
+  background-position: 0% 50%;
+  filter: drop-shadow(0 5px 18px rgba(44, 205, 135, .10));
+  transition: background-position .8s ease, filter .35s ease;
+}
+.hero-title__line--final::after {
+  content: "";
+  position: absolute;
+  left: .04em;
+  bottom: .005em;
+  width: 62%;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #43D99B, rgba(67,217,155,0));
+  box-shadow: 0 0 13px rgba(67,217,155,.28);
+  opacity: .88;
+}
+.hero-title__line--final .hero-title__period {
+  color: #E9FFF4;
+  text-shadow: 0 0 16px rgba(85, 225, 163, .3);
+}
+.hero-copy:hover .hero-title__line--final {
+  background-position: 100% 50%;
+  filter: drop-shadow(0 7px 23px rgba(44, 205, 135, .17));
+}
+.hero-specialties {
+  border-top-color: color-mix(in srgb, var(--line) 78%, #55DCA4 22%);
+}
+.hero-specialties__step:first-child {
+  color: var(--ink-strong);
+}
+.hero-specialties b {
+  color: #69DFAE;
+  font-size: 12px;
+}
+@media (max-width: 680px) {
+  .hero-title__line--italic { transform: translateX(.035em) rotate(-1deg); }
+  .hero-title__line--final::after { height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title__line--final { transition: none; }
+}
