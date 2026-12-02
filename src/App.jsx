@@ -206,7 +206,7 @@ export default function App() {
           <SkillsSection reduceMotion={reduceMotion} />
           <ContactSection reduceMotion={reduceMotion} />
         </main>
-        <Footer />
+        <Footer reduceMotion={reduceMotion} />
         <BackToTop visible={visible} reduceMotion={reduceMotion} />
         <CursorFollower enabled={!reduceMotion} />
         <AnimatePresence>{loading && <LoadingScreen reduceMotion={reduceMotion} />}</AnimatePresence>
