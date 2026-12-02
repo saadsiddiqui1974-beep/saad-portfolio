@@ -168,9 +168,9 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.14, ease: easeOut }}
           >
-            <span className="hero-title__line">THE WEB,</span>
-            <span className="hero-title__line hero-title__line--outline">WITH A</span>
-            <span className="hero-title__line hero-title__line--accent">HUMAN SIDE<span className="hero-title__period">.</span></span>
+            <span className="hero-title__line hero-title__line--lead">A WEBSITE</span>
+            <span className="hero-title__line hero-title__line--italic">should do</span>
+            <span className="hero-title__line hero-title__line--final">MORE<span className="hero-title__period">.</span></span>
           </motion.h1>
           <motion.div
             className="hero-specialties"
@@ -178,7 +178,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.22, ease: easeOut }}
           >
-            <span className="hero-specialties__step">IDEAS</span><b aria-hidden="true">↗</b><span className="hero-specialties__step">INTERACTION</span><b aria-hidden="true">↗</b><span className="hero-specialties__step">IMPACT</span>
+            <span className="hero-specialties__step">WEB DEVELOPMENT</span><b aria-hidden="true">/</b><span className="hero-specialties__step">SHOPIFY STORES</span>
           </motion.div>
           <motion.div
             className="hero-intro"
@@ -186,7 +186,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>I turn ideas into crisp, responsive websites—with thoughtful details and smooth interactions, while keeping the clutter out of the way.</p>
+            <p>I build responsive websites and Shopify stores that look sharp, load fast, and make it easy for people to take the next step.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
