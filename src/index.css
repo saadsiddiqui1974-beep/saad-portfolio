@@ -1820,3 +1820,16 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 @media (prefers-reduced-motion: reduce) {
   .hero-title__line--final { transition: none; }
 }
+
+
+/* Robust hero headline rendering: avoid gradient-box fallback in browsers */
+.hero-title__line--final {
+  background: none !important;
+  color: #79E5B5 !important;
+  -webkit-text-fill-color: #79E5B5 !important;
+  filter: drop-shadow(0 5px 16px rgba(44, 205, 135, .12));
+}
+.hero-title__line--final .hero-title__period {
+  color: #E9FFF4 !important;
+  -webkit-text-fill-color: #E9FFF4 !important;
+}
