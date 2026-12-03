@@ -444,7 +444,8 @@ export function SkillsSection({ reduceMotion }) {
   const [stageSize, setStageSize] = useState(570)
   const stageRef = useRef(null)
   const resetTimer = useRef(null)
-  const dragState = useRef({ active: false, startX: 0, startRotation: 0, moved: false })
+  const inertiaFrame = useRef(null)
+  const dragState = useRef({ active: false, startX: 0, lastX: 0, lastTime: 0, startRotation: 0, moved: false, velocity: 0 })
   const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
 
   useEffect(() => {
@@ -457,21 +458,9 @@ export function SkillsSection({ reduceMotion }) {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    if (reduceMotion) return undefined
-    let frame
-    let previous = 0
-    const spin = (time) => {
-      if (previous) {
-        const delta = Math.min(time - previous, 40)
-        if (!dragState.current.active) setOrbitRotation((angle) => (angle + delta * 0.0075) % 360)
-      }
-      previous = time
-      frame = window.requestAnimationFrame(spin)
-    }
-    frame = window.requestAnimationFrame(spin)
-    return () => window.cancelAnimationFrame(frame)
-  }, [reduceMotion])
+  useEffect(() => () => {
+    if (inertiaFrame.current) window.cancelAnimationFrame(inertiaFrame.current)
+  }, [])
 
   useEffect(() => {
     if (!activeSkill) return undefined
@@ -482,18 +471,54 @@ export function SkillsSection({ reduceMotion }) {
   const chooseSkill = (name) => setActiveSkill((current) => current === name ? null : name)
   const handleOrbitPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
-    dragState.current = { active: true, startX: event.clientX, startRotation: orbitRotation, moved: false }
+    if (inertiaFrame.current) window.cancelAnimationFrame(inertiaFrame.current)
+    inertiaFrame.current = null
+    dragState.current = {
+      active: true,
+      startX: event.clientX,
+      lastX: event.clientX,
+      lastTime: performance.now(),
+      startRotation: orbitRotation,
+      moved: false,
+      velocity: 0,
+    }
     event.currentTarget.setPointerCapture?.(event.pointerId)
   }
   const handleOrbitPointerMove = (event) => {
-    if (!dragState.current.active) return
-    const delta = event.clientX - dragState.current.startX
-    if (Math.abs(delta) > 4) dragState.current.moved = true
-    if (dragState.current.moved) setOrbitRotation(dragState.current.startRotation + delta * 0.55)
+    const drag = dragState.current
+    if (!drag.active) return
+    const now = performance.now()
+    const delta = event.clientX - drag.lastX
+    const elapsed = Math.max(1, now - drag.lastTime)
+    if (Math.abs(event.clientX - drag.startX) > 4) drag.moved = true
+    if (drag.moved) {
+      setOrbitRotation((angle) => angle + delta * 0.55)
+      drag.velocity = (delta * 0.55) / elapsed
+    }
+    drag.lastX = event.clientX
+    drag.lastTime = now
   }
   const handleOrbitPointerUp = () => {
-    dragState.current.active = false
-    window.setTimeout(() => { dragState.current.moved = false }, 80)
+    const drag = dragState.current
+    if (!drag.active) return
+    drag.active = false
+    let velocity = Math.max(-1.35, Math.min(1.35, drag.velocity))
+    let previous = performance.now()
+    const coast = (time) => {
+      const elapsed = Math.min(40, time - previous)
+      previous = time
+      velocity *= Math.pow(0.94, elapsed / 16.67)
+      if (Math.abs(velocity) < 0.012) {
+        inertiaFrame.current = null
+        return
+      }
+      setOrbitRotation((angle) => angle + velocity * elapsed)
+      inertiaFrame.current = window.requestAnimationFrame(coast)
+    }
+    if (drag.moved && Math.abs(velocity) >= 0.012) {
+      inertiaFrame.current = window.requestAnimationFrame(coast)
+    }
+    window.setTimeout(() => { drag.moved = false }, 100)
   }
 
   const orbitRadius = Math.min(205, Math.max(118, stageSize * 0.36))
