@@ -2071,3 +2071,11 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
   .back-to-top:hover { transform: none !important; }
 }
 
+
+
+/* Give the hero headline's full stop a little breathing room after MORE */
+.hero-title__line--final .hero-title__period {
+  display: inline-block;
+  margin-left: .10em;
+  letter-spacing: normal;
+}
