@@ -1875,7 +1875,7 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 }
 
 
-/* Skills orbit: stable depth layering and mouse/touch drag rotation */
+/* Skills orbit: fixed-radius circular travel with drag-adjustable starting angles */
 .skills-orbit-stage {
   cursor: grab;
   touch-action: pan-y;
@@ -1884,21 +1884,17 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 }
 .skills-orbit-stage:active { cursor: grabbing; }
 .skills-orbit-node {
-  animation: none !important;
-  /* Keep every node on the exact same circular radius; depth uses z-index only. */
-  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) rotate(var(--orbit-counter-angle));
+  animation: skillsOrbitTravel 48s linear infinite !important;
+  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius)));
   transform-origin: center;
   transition: border-color .28s ease, background .28s ease, box-shadow .32s ease, filter .28s ease;
 }
 .skills-orbit-node__glyph {
-  animation: none !important;
-  transform: none !important;
-}
-.skills-orbit-node:hover,
-.skills-orbit-node:focus-visible,
-.skills-orbit-node.is-active {
-  animation: none !important;
+  animation: skillsOrbitCounter 48s linear infinite !important;
+  transform: rotate(var(--orbit-counter-angle));
 }
 @media (prefers-reduced-motion: reduce) {
+  .skills-orbit-node,
+  .skills-orbit-node__glyph { animation: none !important; }
   .skills-orbit-node { transition: none !important; }
 }
