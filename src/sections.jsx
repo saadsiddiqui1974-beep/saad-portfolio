@@ -178,7 +178,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.22, ease: easeOut }}
           >
-            <span className="hero-specialties__step">WEB DEVELOPMENT</span><b aria-hidden="true">/</b><span className="hero-specialties__step">SHOPIFY STORES</span>
+            <span className="hero-specialties__step">WEB DEVELOPMENT</span>
           </motion.div>
           <motion.div
             className="hero-intro"
@@ -186,7 +186,7 @@ export function HeroSection({ reduceMotion }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: easeOut }}
           >
-            <p>I build responsive websites and Shopify stores that look sharp, load fast, and make it easy for people to take the next step.</p>
+            <p>I build responsive websites that look sharp, load fast, and make it easy for people to take the next step.</p>
             <div className="hero-actions">
               <PrimaryLink href="#projects" reduceMotion={reduceMotion}>Explore my work</PrimaryLink>
               <PrimaryLink href="#contact" secondary reduceMotion={reduceMotion}>Let’s talk</PrimaryLink>
@@ -422,8 +422,6 @@ const skillDetails = {
   'Responsive Web Design': 'Layouts that adapt across screen sizes.',
   Java: 'Object-oriented programming and backend logic.',
   'Spring Boot': 'Backend services and REST APIs.',
-  Shopify: 'Store setup, products, and collections.',
-  'Shopify Theme Customization': 'Custom storefront sections and theme styling.',
 }
 function SkillLogo({ skill, large = false }) {
   const size = large ? 38 : 28
@@ -435,7 +433,6 @@ function SkillLogo({ skill, large = false }) {
   if (skill.name === 'Java') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E76F00" strokeWidth="2.1" strokeLinecap="round"><path d="M19 7c-5 5 6 5 1 10"/><path d="M24 5c-6 6 7 7 1 13"/></g><path fill="#5382A1" d="M8 24c7 3 17 3 24 0l-2 5c-7 3-13 3-20 0z"/><path fill="none" stroke="#5382A1" strokeWidth="2" strokeLinecap="round" d="M12 32c5 3 13 3 18 0M15 36c4 2 8 2 12 0"/></svg>
   if (skill.name === 'Spring Boot') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="#6DB33F" d="M34 5C19 5 8 12 8 24c-1 6 3 10 8 9 12-2 18-15 18-28z"/><path fill="none" stroke="#EAF7E4" strokeWidth="2" strokeLinecap="round" d="M11 30C17 22 23 17 31 11M18 23l-1-7M23 18l7 1"/></svg>
   if (skill.name === 'Responsive Web Design') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#8CC8A4" strokeWidth="2" strokeLinejoin="round"><rect x="3" y="7" width="24" height="19" rx="2"/><path d="M9 31h12M15 26v5"/><rect x="29" y="15" width="8" height="16" rx="1.5"/></g><path d="M7 12h16M31 18h4" stroke="#8CC8A4" strokeWidth="1.5"/></svg>
-  if (skill.name.startsWith('Shopify')) return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M11 13h18l3 23H8z" fill="#95BF47"/><path d="M15 14c0-8 10-8 10 0" fill="none" stroke="#E8F4D8" strokeWidth="2.4"/><text x="20" y="28" textAnchor="middle" fontSize="12" fontWeight="800" fill="#173C28">{skill.name === 'Shopify' ? 'S' : '⌘'}</text></svg>
   return <span className="skills-logo-text">{skill.symbol}</span>
 }
 export function SkillsSection({ reduceMotion }) {
