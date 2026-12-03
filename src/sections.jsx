@@ -430,7 +430,7 @@ function SkillLogo({ skill, large = false }) {
   if (skill.name === 'React') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#61DAFB" strokeWidth="1.8"><ellipse cx="20" cy="20" rx="17" ry="6.8"/><ellipse cx="20" cy="20" rx="17" ry="6.8" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.8" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="3" fill="#61DAFB"/></svg>
   if (skill.name === 'HTML') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="#E44D26" d="M5 3h30l-3 31-12 3-12-3z"/><path fill="#F16529" d="M20 5h12l-2.5 26-9.5 2.4z"/><path fill="#FFF" d="M11 11h18l-.6 4H15.5l.4 4h11l-1.2 9-5.7 1.7-5.7-1.7-.4-5h4l.2 2 1.9.5 1.9-.5.4-3H11.5z"/></svg>
   if (skill.name === 'CSS') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="#1572B6" d="M5 3h30l-3 31-12 3-12-3z"/><path fill="#33A9DC" d="M20 5h12l-2.5 26-9.5 2.4z"/><path fill="#FFF" d="M11 11h18l-.5 4H15.5l.3 3.5h11.1l-1.2 9-5.7 1.7-5.7-1.7-.4-5h4l.2 2 1.9.5 1.9-.5.4-3H11.5z"/></svg>
-  if (skill.name === 'JavaScript') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" fill="#F0DB4F"/><path fill="#242424" d="M18 28c.8 1.4 1.7 2 3.2 2 1.3 0 2-.6 2-1.4 0-1-.8-1.4-2.2-2l-.8-.4c-2.2-.9-3.7-2.1-3.7-4.5 0-2.2 1.7-3.9 4.5-3.9 2 0 3.5.7 4.6 2.5l-2.5 1.6c-.6-1-1.1-1.3-2.1-1.3-.9 0-1.4.6-1.4 1.2 0 .9.6 1.3 1.9 1.8l.8.4c2.6 1.1 4.1 2.2 4.1 4.7 0 2.7-2.1 4.2-5 4.2-2.8 0-4.6-1.3-5.5-3.1zM28 27.8c.5.9 1 1.5 2.1 1.5 1 0 1.5-.5 1.5-1.7V18h3.2v9.7c0 3.1-1.8 4.6-4.6 4.6-2.5 0-4-1.3-4.8-3z"/></svg>
+  if (skill.name === 'JavaScript') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="2" fill="#F7DF1E"/><text x="32" y="31" textAnchor="end" fontFamily="Arial, sans-serif" fontSize="17" fontWeight="700" fill="#111827">JS</text></svg>
   if (skill.name === 'Tailwind CSS') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="#38BDF8" d="M20 9c-5.3 0-8.6 2.7-10 8 2-2.7 4.3-3.7 7-3 1.5.4 2.6 1.6 3.8 2.8C22.7 18.8 25 21 30 21c5.3 0 8.6-2.7 10-8-2 2.7-4.3 3.7-7 3-1.5-.4-2.6-1.6-3.8-2.8C27.3 11.2 25 9 20 9zM10 21c-5.3 0-8.6 2.7-10 8 2-2.7 4.3-3.7 7-3 1.5.4 2.6 1.6 3.8 2.8C12.7 30.8 15 33 20 33c5.3 0 8.6-2.7 10-8-2 2.7-4.3 3.7-7 3-1.5-.4-2.6-1.6-3.8-2.8C17.3 23.2 15 21 10 21z" transform="translate(3 -1) scale(.85)"/></svg>
   if (skill.name === 'Java') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E76F00" strokeWidth="2.1" strokeLinecap="round"><path d="M19 7c-5 5 6 5 1 10"/><path d="M24 5c-6 6 7 7 1 13"/></g><path fill="#5382A1" d="M8 24c7 3 17 3 24 0l-2 5c-7 3-13 3-20 0z"/><path fill="none" stroke="#5382A1" strokeWidth="2" strokeLinecap="round" d="M12 32c5 3 13 3 18 0M15 36c4 2 8 2 12 0"/></svg>
   if (skill.name === 'Spring Boot') return <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path fill="#6DB33F" d="M34 5C19 5 8 12 8 24c-1 6 3 10 8 9 12-2 18-15 18-28z"/><path fill="none" stroke="#EAF7E4" strokeWidth="2" strokeLinecap="round" d="M11 30C17 22 23 17 31 11M18 23l-1-7M23 18l7 1"/></svg>
@@ -477,12 +477,6 @@ export function SkillsSection({ reduceMotion }) {
   useEffect(() => () => {
     if (inertiaFrame.current) window.cancelAnimationFrame(inertiaFrame.current)
   }, [])
-
-  useEffect(() => {
-    if (!activeSkill) return undefined
-    resetTimer.current = window.setTimeout(() => setActiveSkill(null), 5000)
-    return () => window.clearTimeout(resetTimer.current)
-  }, [activeSkill])
 
   const chooseSkill = (name) => setActiveSkill((current) => current === name ? null : name)
   const handleOrbitPointerDown = (event) => {
@@ -594,7 +588,9 @@ export function SkillsSection({ reduceMotion }) {
                 }}
                 aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"}
                 aria-pressed={isActive}
-                onClick={() => {
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation()
                   if (dragState.current.moved) return
                   chooseSkill(skill.name)
                 }}
