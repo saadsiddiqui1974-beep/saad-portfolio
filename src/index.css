@@ -1896,3 +1896,75 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 @media (prefers-reduced-motion: reduce) {
   .skills-orbit-node { transition: none !important; }
 }
+
+
+/* Final skills orbit layout: explicit XY coordinates, no competing transform animations */
+.skills-orbit-stage {
+  position: relative !important;
+  overflow: visible !important;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.skills-orbit-stage:active { cursor: grabbing; }
+.skills-orbit-node,
+.skills-orbit-node:hover,
+.skills-orbit-node:focus,
+.skills-orbit-node:focus-visible,
+.skills-orbit-node.is-active {
+  position: absolute !important;
+  top: auto;
+  left: auto;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center !important;
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+.skills-orbit-node__glyph,
+.skills-orbit-node:hover .skills-orbit-node__glyph,
+.skills-orbit-node:focus-visible .skills-orbit-node__glyph,
+.skills-orbit-node.is-active .skills-orbit-node__glyph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform: none !important;
+  animation: none !important;
+}
+.skills-orbit-node__glyph svg {
+  display: block;
+  width: 32px !important;
+  height: 32px !important;
+  max-width: 72%;
+  max-height: 72%;
+  flex: none;
+}
+.skills-orbit-node__glyph .skills-logo-text {
+  min-width: 32px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.skills-orbit-node__label { pointer-events: none; }
+@media (max-width: 600px) {
+  .skills-orbit-node,
+  .skills-orbit-node:hover,
+  .skills-orbit-node:focus-visible,
+  .skills-orbit-node.is-active {
+    width: 48px;
+    height: 48px;
+  }
+  .skills-orbit-node__glyph svg {
+    width: 27px !important;
+    height: 27px !important;
+  }
+}
