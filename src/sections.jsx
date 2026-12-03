@@ -458,6 +458,22 @@ export function SkillsSection({ reduceMotion }) {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (reduceMotion) return undefined
+    let frame
+    let previous = 0
+    const idleSpin = (time) => {
+      if (previous && !dragState.current.active && !inertiaFrame.current) {
+        const delta = Math.min(time - previous, 40)
+        setOrbitRotation((angle) => (angle + delta * 0.012) % 360)
+      }
+      previous = time
+      frame = window.requestAnimationFrame(idleSpin)
+    }
+    frame = window.requestAnimationFrame(idleSpin)
+    return () => window.cancelAnimationFrame(frame)
+  }, [reduceMotion])
+
   useEffect(() => () => {
     if (inertiaFrame.current) window.cancelAnimationFrame(inertiaFrame.current)
   }, [])
