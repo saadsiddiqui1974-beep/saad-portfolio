@@ -1885,9 +1885,10 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
 .skills-orbit-stage:active { cursor: grabbing; }
 .skills-orbit-node {
   animation: none !important;
-  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) scale(var(--orbit-depth, 1)) rotate(var(--orbit-counter-angle));
+  /* Keep every node on the exact same circular radius; depth uses z-index only. */
+  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) rotate(var(--orbit-counter-angle));
   transform-origin: center;
-  transition: left .12s ease, top .12s ease, scale .2s ease, border-color .28s ease, background .28s ease, box-shadow .32s ease, filter .28s ease;
+  transition: border-color .28s ease, background .28s ease, box-shadow .32s ease, filter .28s ease;
 }
 .skills-orbit-node__glyph {
   animation: none !important;
