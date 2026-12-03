@@ -440,7 +440,9 @@ function SkillLogo({ skill, large = false }) {
 }
 export function SkillsSection({ reduceMotion }) {
   const [activeSkill, setActiveSkill] = useState(null)
+  const [orbitRotation, setOrbitRotation] = useState(0)
   const resetTimer = useRef(null)
+  const dragState = useRef({ active: false, startX: 0, startRotation: 0, moved: false })
   const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
 
   useEffect(() => {
@@ -450,6 +452,21 @@ export function SkillsSection({ reduceMotion }) {
   }, [activeSkill])
 
   const chooseSkill = (name) => setActiveSkill((current) => current === name ? null : name)
+  const handleOrbitPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    dragState.current = { active: true, startX: event.clientX, startRotation: orbitRotation, moved: false }
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  }
+  const handleOrbitPointerMove = (event) => {
+    if (!dragState.current.active) return
+    const delta = event.clientX - dragState.current.startX
+    if (Math.abs(delta) > 4) dragState.current.moved = true
+    if (dragState.current.moved) setOrbitRotation(dragState.current.startRotation + delta * 0.55)
+  }
+  const handleOrbitPointerUp = () => {
+    dragState.current.active = false
+    window.setTimeout(() => { dragState.current.moved = false }, 0)
+  }
 
   return (
     <section className="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
@@ -459,10 +476,19 @@ export function SkillsSection({ reduceMotion }) {
           <motion.div className="skills-orbit-copy" {...reveal(reduceMotion, 0.08)}>
             <span className="eyebrow"><span className="eyebrow-mark">✳</span> MY WORKING TOOLKIT</span>
             <h3>Built with curiosity.<br /><span>Made with purpose.</span></h3>
-            <p>Click a technology logo to explore it. Select it again to return to the overview.</p>
+            <p>Drag the orbit with your mouse to spin it, or click a technology to explore it.</p>
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </motion.div>
-          <motion.div className="skills-orbit-stage" aria-label="Interactive skills orbit" {...reveal(reduceMotion, 0.18)}>
+          <motion.div
+            className="skills-orbit-stage"
+            aria-label="Interactive skills orbit. Drag to rotate, click a logo to see details."
+            {...reveal(reduceMotion, 0.18)}
+            onPointerDown={handleOrbitPointerDown}
+            onPointerMove={handleOrbitPointerMove}
+            onPointerUp={handleOrbitPointerUp}
+            onPointerCancel={handleOrbitPointerUp}
+            onLostPointerCapture={handleOrbitPointerUp}
+          >
             <div className="skills-orbit-ring skills-orbit-ring--outer" aria-hidden="true" />
             <div className="skills-orbit-ring skills-orbit-ring--inner" aria-hidden="true" />
             <div className="skills-orbit-rotor" aria-hidden="true" />
@@ -474,17 +500,28 @@ export function SkillsSection({ reduceMotion }) {
                 <button type="button" onClick={() => setActiveSkill(null)}>BACK TO MY SKILLS <ArrowRight size={12} /></button>
               </> : <>
                 <span className="skills-orbit-center__spark"><Asterisk size={27} /></span>
-                <strong>MY SKILLS</strong><span className="skills-orbit-center__group">CLICK A LOGO</span>
+                <strong>MY SKILLS</strong><span className="skills-orbit-center__group">DRAG TO ROTATE</span>
                 <p>Choose a technology around the orbit.</p>
               </>}
             </div>
             {skills.map((skill, index) => {
-              const angle = (360 / skills.length) * index
+              const angle = (360 / skills.length) * index + orbitRotation
+              const radians = angle * Math.PI / 180
+              const depth = (1 - Math.cos(radians)) / 2
               const isActive = activeSkill === skill.name
               return <button className={"skills-orbit-node" + (isActive ? " is-active" : "")} key={skill.name} type="button"
-                style={{ "--orbit-angle": angle + "deg", "--orbit-counter-angle": (-angle) + "deg", "--orbit-radius": "clamp(118px, 18vw, 205px)" }}
+                style={{
+                  "--orbit-angle": angle + "deg",
+                  "--orbit-counter-angle": (-angle) + "deg",
+                  "--orbit-radius": "clamp(118px, 18vw, 205px)",
+                  "--orbit-depth": (0.86 + depth * 0.18).toFixed(3),
+                  zIndex: 3 + Math.round(depth * 8),
+                }}
                 aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"} aria-pressed={isActive}
-                onClick={() => chooseSkill(skill.name)}>
+                onClick={() => {
+                  if (dragState.current.moved) return
+                  chooseSkill(skill.name)
+                }}>
                 <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
               </button>
             })}
