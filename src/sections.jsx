@@ -441,18 +441,36 @@ function SkillLogo({ skill, large = false }) {
 export function SkillsSection({ reduceMotion }) {
   const [activeSkill, setActiveSkill] = useState(null)
   const [orbitRotation, setOrbitRotation] = useState(0)
+  const [stageSize, setStageSize] = useState(570)
+  const stageRef = useRef(null)
   const resetTimer = useRef(null)
   const dragState = useRef({ active: false, startX: 0, startRotation: 0, moved: false })
   const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
 
   useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return undefined
+    const measure = () => setStageSize(stage.clientWidth || 570)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     if (reduceMotion) return undefined
-    const spinTimer = window.setInterval(() => {
-      if (!dragState.current.active) {
-        setOrbitRotation((current) => (current + 0.24) % 360)
+    let frame
+    let previous = 0
+    const spin = (time) => {
+      if (previous) {
+        const delta = Math.min(time - previous, 40)
+        if (!dragState.current.active) setOrbitRotation((angle) => (angle + delta * 0.0075) % 360)
       }
-    }, 32)
-    return () => window.clearInterval(spinTimer)
+      previous = time
+      frame = window.requestAnimationFrame(spin)
+    }
+    frame = window.requestAnimationFrame(spin)
+    return () => window.cancelAnimationFrame(frame)
   }, [reduceMotion])
 
   useEffect(() => {
@@ -465,7 +483,7 @@ export function SkillsSection({ reduceMotion }) {
   const handleOrbitPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     dragState.current = { active: true, startX: event.clientX, startRotation: orbitRotation, moved: false }
-    event.target.setPointerCapture?.(event.pointerId)
+    event.currentTarget.setPointerCapture?.(event.pointerId)
   }
   const handleOrbitPointerMove = (event) => {
     if (!dragState.current.active) return
@@ -475,8 +493,10 @@ export function SkillsSection({ reduceMotion }) {
   }
   const handleOrbitPointerUp = () => {
     dragState.current.active = false
-    window.setTimeout(() => { dragState.current.moved = false }, 0)
+    window.setTimeout(() => { dragState.current.moved = false }, 80)
   }
+
+  const orbitRadius = Math.min(205, Math.max(118, stageSize * 0.36))
 
   return (
     <section className="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
@@ -490,6 +510,7 @@ export function SkillsSection({ reduceMotion }) {
             <div className="skills-orbit-status"><span className="online-dot" /> FRONTEND · BACKEND · E-COMMERCE</div>
           </motion.div>
           <motion.div
+            ref={stageRef}
             className="skills-orbit-stage"
             aria-label="Interactive skills orbit. Drag to rotate, click a logo to see details."
             {...reveal(reduceMotion, 0.18)}
@@ -515,24 +536,30 @@ export function SkillsSection({ reduceMotion }) {
               </>}
             </div>
             {skills.map((skill, index) => {
-              const angle = (360 / skills.length) * index + orbitRotation
+              const angle = (360 / skills.length) * index + orbitRotation - 90
               const radians = angle * Math.PI / 180
-              const depth = (1 - Math.cos(radians)) / 2
+              const x = Math.cos(radians) * orbitRadius
+              const y = Math.sin(radians) * orbitRadius
+              const depth = (1 - Math.sin(radians)) / 2
               const isActive = activeSkill === skill.name
-              return <button className={"skills-orbit-node" + (isActive ? " is-active" : "")} key={skill.name} type="button"
+              return <button
+                className={"skills-orbit-node" + (isActive ? " is-active" : "")}
+                key={skill.name}
+                type="button"
                 style={{
-                  "--orbit-angle": angle + "deg",
-                  "--orbit-counter-angle": (-angle) + "deg",
-                  "--orbit-radius": "clamp(118px, 18vw, 205px)",
-                  "--orbit-depth": (0.86 + depth * 0.18).toFixed(3),
-                  zIndex: 3 + Math.round(depth * 8),
+                  left: `calc(50% + ${x}px)`,
+                  top: `calc(50% + ${y}px)`,
+                  zIndex: 4 + Math.round(depth * 5),
                 }}
-                aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"} aria-pressed={isActive}
+                aria-label={isActive ? "Close " + skill.name + " details" : "Show " + skill.name + " details"}
+                aria-pressed={isActive}
                 onClick={() => {
                   if (dragState.current.moved) return
                   chooseSkill(skill.name)
-                }}>
-                <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span><span className="skills-orbit-node__label">{skill.name}</span>
+                }}
+              >
+                <span className="skills-orbit-node__glyph"><SkillLogo skill={skill} /></span>
+                <span className="skills-orbit-node__label">{skill.name}</span>
               </button>
             })}
           </motion.div>
