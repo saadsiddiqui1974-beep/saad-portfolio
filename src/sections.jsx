@@ -455,7 +455,7 @@ export function SkillsSection({ reduceMotion }) {
   const handleOrbitPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     dragState.current = { active: true, startX: event.clientX, startRotation: orbitRotation, moved: false }
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    event.target.setPointerCapture?.(event.pointerId)
   }
   const handleOrbitPointerMove = (event) => {
     if (!dragState.current.active) return
