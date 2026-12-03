@@ -1968,3 +1968,106 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
     height: 27px !important;
   }
 }
+
+/* Portfolio motion system — restrained, consistent interactions */
+@media (hover: hover) and (pointer: fine) {
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 19px;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .service-card {
+    transition: background .32s ease, transform .38s cubic-bezier(.22, 1, .36, 1), border-color .32s ease;
+  }
+  .service-card:hover { transform: translateY(-5px); }
+  .service-card:hover .service-number { color: var(--blue); }
+  .service-tags span { transition: color .22s ease, border-color .22s ease, background .22s ease; }
+  .service-card:hover .service-tags span {
+    border-color: var(--line-strong);
+    color: var(--ink);
+    background: var(--card-glow);
+  }
+  .project-card {
+    transform: translateY(0);
+    will-change: transform;
+  }
+  .project-card:hover { transform: translateY(-7px); }
+  .project-art__canvas {
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  }
+  .project-card:hover .project-art__canvas { transform: scale(1.025); }
+  .project-expand:hover { transform: rotate(8deg); }
+  .skill-card { transition: border .28s ease, background .28s ease, transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease; }
+  .skill-card:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, .09); }
+  .skills-orbit-node:hover,
+  .skills-orbit-node:focus-visible { filter: brightness(1.08); }
+  .skills-marquee:hover .skills-marquee__track { animation-play-state: paused; }
+  .footer-nav-block nav a { transition: color .22s ease, transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .footer-nav-block nav a:hover { transform: translateX(4px); }
+  .header-contact:hover { transform: translateY(-2px); }
+  .theme-toggle:active, .menu-toggle:active, .button:active, .header-contact:active { transform: scale(.96); }
+}
+
+.button--primary {
+  background-size: 180% 100%;
+  transition: background-position .45s ease, border .25s ease, box-shadow .3s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.button--primary:hover { background-position: 100% 50%; }
+.button--secondary,
+.header-contact,
+.project-expand,
+.back-to-top,
+.theme-toggle,
+.menu-toggle {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.back-to-top:hover { transform: translateY(-4px) scale(1.03); }
+.form-field input:focus,
+.form-field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(112, 222, 169, .09);
+}
+.about-orbit { animation: about-orbit-float 11s ease-in-out infinite; }
+@keyframes about-orbit-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(2deg); }
+}
+.profile-principle { transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .25s ease; }
+.profile-principle:hover { transform: translateX(4px); }
+.section-heading__rule { transform-origin: left; }
+.section-heading h2 { text-wrap: balance; }
+::selection { background: rgba(91, 213, 153, .28); color: var(--ink-strong); }
+
+@media (hover: none), (pointer: coarse) {
+  .service-card:hover,
+  .project-card:hover,
+  .project-card:hover .project-art__canvas,
+  .profile-principle:hover,
+  .footer-nav-block nav a:hover { transform: none; }
+  .skills-marquee:hover .skills-marquee__track { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-orbit { animation: none !important; }
+  .nav-link::after { transition: none !important; }
+  .project-art__canvas,
+  .service-card,
+  .skill-card,
+  .profile-principle,
+  .footer-nav-block nav a,
+  .button--primary { transition: none !important; }
+  .service-card:hover,
+  .project-card:hover,
+  .project-card:hover .project-art__canvas,
+  .profile-principle:hover,
+  .footer-nav-block nav a:hover,
+  .back-to-top:hover { transform: none !important; }
+}
+
