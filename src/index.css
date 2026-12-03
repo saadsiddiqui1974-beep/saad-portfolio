@@ -1873,3 +1873,31 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
   color: #E9FFF4 !important;
   -webkit-text-fill-color: #E9FFF4 !important;
 }
+
+
+/* Skills orbit: stable depth layering and mouse/touch drag rotation */
+.skills-orbit-stage {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.skills-orbit-stage:active { cursor: grabbing; }
+.skills-orbit-node {
+  animation: none !important;
+  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) scale(var(--orbit-depth, 1)) rotate(var(--orbit-counter-angle));
+  transform-origin: center;
+  transition: left .12s ease, top .12s ease, scale .2s ease, border-color .28s ease, background .28s ease, box-shadow .32s ease, filter .28s ease;
+}
+.skills-orbit-node__glyph {
+  animation: none !important;
+  transform: none !important;
+}
+.skills-orbit-node:hover,
+.skills-orbit-node:focus-visible,
+.skills-orbit-node.is-active {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-orbit-node { transition: none !important; }
+}
