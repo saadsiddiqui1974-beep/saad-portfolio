@@ -446,6 +446,16 @@ export function SkillsSection({ reduceMotion }) {
   const selected = activeSkill ? skills.find((skill) => skill.name === activeSkill) : null
 
   useEffect(() => {
+    if (reduceMotion) return undefined
+    const spinTimer = window.setInterval(() => {
+      if (!dragState.current.active) {
+        setOrbitRotation((current) => (current + 0.24) % 360)
+      }
+    }, 32)
+    return () => window.clearInterval(spinTimer)
+  }, [reduceMotion])
+
+  useEffect(() => {
     if (!activeSkill) return undefined
     resetTimer.current = window.setTimeout(() => setActiveSkill(null), 5000)
     return () => window.clearTimeout(resetTimer.current)
