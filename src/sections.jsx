@@ -688,9 +688,9 @@ export function ContactSection({ reduceMotion }) {
                 <span><strong>Email</strong><small>saaddeveloperpk014@gmail.com</small></span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a className="contact-method" href="https://instagram.com/saaddeveloperpk014" target="_blank" rel="noreferrer">
+              <a className="contact-method" href="https://instagram.com/saad.developer.pk" target="_blank" rel="noreferrer">
                 <span className="contact-method__icon"><Instagram size={17} /></span>
-                <span><strong>Instagram</strong><small>@saaddeveloperpk014</small></span>
+                <span><strong>Instagram</strong><small>@saad.developer.pk</small></span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
