@@ -11,6 +11,7 @@ import {
   Github,
   Globe2,
   Mail,
+  Instagram,
   MousePointer2,
   Send,
   Sparkles,
@@ -682,8 +683,16 @@ export function ContactSection({ reduceMotion }) {
             <span className="contact-kicker"><span className="online-dot" /> OPEN THE CONVERSATION</span>
             <p>Share a little about what you have in mind. Once a delivery service is connected, this form can send your message securely.</p>
             <div className="contact-methods">
-              <div className="contact-method"><span className="contact-method__icon"><Mail size={17} /></span><span><strong>Email</strong><small>Address not provided</small></span><button className="contact-placeholder" type="button" disabled title="Add an email address to enable email contact">ADD EMAIL</button></div>
-              <div className="contact-method"><span className="contact-method__icon"><Send size={17} /></span><span><strong>WhatsApp</strong><small>Number not provided</small></span><button className="contact-placeholder" type="button" disabled title="Add a WhatsApp number to enable WhatsApp contact">ADD NUMBER</button></div>
+              <a className="contact-method" href="mailto:saaddeveloperpk014@gmail.com">
+                <span className="contact-method__icon"><Mail size={17} /></span>
+                <span><strong>Email</strong><small>saaddeveloperpk014@gmail.com</small></span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a className="contact-method" href="https://instagram.com/saaddeveloperpk014" target="_blank" rel="noreferrer">
+                <span className="contact-method__icon"><Instagram size={17} /></span>
+                <span><strong>Instagram</strong><small>@saaddeveloperpk014</small></span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
             <div className="contact-location"><Globe2 size={15} /><span>WEB DEVELOPER</span><i /> <span>LOCATION NOT PROVIDED</span></div>
           </motion.div>
