@@ -321,9 +321,18 @@ function ProjectArtwork({ visual, name, glyph }) {
               <div className="field-stamp"><span>FORM<br />& FIELD</span><Asterisk size={18} /></div>
             </>
           )}
+          {visual === 'vesper' && (
+            <div className="vesper-preview">
+              <div className="vesper-preview__nav"><span>SAAD<span>.DEV</span></span><i>MENU&nbsp; +</i></div>
+              <div className="vesper-preview__eyebrow"><i /> DIGITAL EXPERIENCE / 001</div>
+              <div className="vesper-preview__title">Beyond<br /><em>the ordinary.</em></div>
+              <div className="vesper-preview__sculpture"><i /><i /><i /><i /><i /><i /><i /><i /><i /><b /></div>
+              <div className="vesper-preview__footer"><span>GENERATIVE PARTICLE SCULPTURE</span><span>SCROLL TO EXPLORE&nbsp; ↘</span></div>
+            </div>
+          )}
         </div>
         <span className="project-art__number">{glyph}<i>.</i></span>
-        <span className="project-art__index">VISUAL STUDY&nbsp; / &nbsp;{visual === 'arc' ? '01' : visual === 'northstar' ? '02' : '03'}</span>
+        <span className="project-art__index">VISUAL STUDY&nbsp; / &nbsp;{visual === 'arc' ? '01' : visual === 'northstar' ? '02' : visual === 'field' ? '03' : '04'}</span>
       </div>
       <span className="project-art__glow" aria-hidden="true" />
     </div>
@@ -372,7 +381,12 @@ function ProjectCard({ project, index, reduceMotion }) {
         <p className="project-description">{project.description}</p>
         <div className="project-bottom">
           <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <span className="project-placeholder">DEMO + REPO URL TO BE ADDED</span>
+          {project.demoUrl || project.repoUrl ? (
+            <div className="project-live-links">
+              {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">LIVE DEMO <ExternalLink size={12} /></a>}
+              {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noreferrer">SOURCE CODE <Github size={12} /></a>}
+            </div>
+          ) : <span className="project-placeholder">DEMO + REPO URL TO BE ADDED</span>}
         </div>
         <AnimatePresence>
           {detailsOpen && (
@@ -383,8 +397,13 @@ function ProjectCard({ project, index, reduceMotion }) {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.25 }}
             >
-              <p><span>PROJECT NOTE</span>This is an original portfolio concept for a fictional brand. Live demo and repository addresses have not been provided.</p>
-              <div><button type="button" disabled title="Add a live demo URL to enable this link"><ExternalLink size={13} />Live demo · add URL</button><button type="button" disabled title="Add a source code URL to enable this link"><Github size={13} />Source · add URL</button></div>
+              <p><span>PROJECT NOTE</span>{project.projectNote || 'This is an original portfolio concept for a fictional brand. Live demo and repository addresses have not been provided.'}</p>
+              {project.demoUrl || project.repoUrl ? (
+                <div className="project-details__links">
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer"><ExternalLink size={13} />Live demo</a>}
+                  {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noreferrer"><Github size={13} />Source code</a>}
+                </div>
+              ) : <div><button type="button" disabled title="Add a live demo URL to enable this link"><ExternalLink size={13} />Live demo · add URL</button><button type="button" disabled title="Add a source code URL to enable this link"><Github size={13} />Source · add URL</button></div>}
             </motion.div>
           )}
         </AnimatePresence>
