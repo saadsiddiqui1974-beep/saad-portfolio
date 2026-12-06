@@ -2079,3 +2079,42 @@ html[data-theme='light'] .button--light { color: #F3FAF5; }
   margin-left: .10em;
   letter-spacing: normal;
 }
+
+
+/* Vesper project card */
+.project-art--vesper {
+  background:
+    radial-gradient(ellipse at 54% 45%, rgba(82, 197, 151, .22), transparent 48%),
+    radial-gradient(ellipse at 88% 18%, rgba(42, 106, 89, .2), transparent 42%),
+    #050809;
+}
+.project-art__canvas--vesper { background: radial-gradient(ellipse at 52% 52%, #10241f 0%, #070d0c 58%, #050708 100%); color: #edf7f1; }
+.vesper-preview { position: absolute; inset: 0; overflow: hidden; padding: 12px 13px 10px; }
+.vesper-preview__nav { display: flex; justify-content: space-between; align-items: center; color: #f1f7f3; font: 700 8px/1 var(--font-mono); letter-spacing: .08em; }
+.vesper-preview__nav > span > span { color: #8dd9b4; }
+.vesper-preview__nav i { color: rgba(227, 244, 234, .55); font: 400 5px/1 var(--font-mono); font-style: normal; }
+.vesper-preview__eyebrow { position: absolute; top: 27%; left: 13px; color: rgba(206, 233, 217, .58); font: 400 5px/1 var(--font-mono); letter-spacing: .12em; }
+.vesper-preview__eyebrow i { display: inline-block; width: 4px; height: 4px; margin-right: 4px; border-radius: 50%; background: #8de2b5; box-shadow: 0 0 8px #8de2b5; }
+.vesper-preview__title { position: absolute; z-index: 2; left: 13px; top: 39%; color: #f0f5f0; font: 500 clamp(16px, 2.35vw, 28px)/.88 var(--font-display); letter-spacing: -.07em; }
+.vesper-preview__title em { color: #a5dfbd; font-family: Georgia, serif; font-weight: 400; }
+.vesper-preview__sculpture { position: absolute; width: 48%; aspect-ratio: 1; right: 5%; top: 18%; border-radius: 50%; filter: drop-shadow(0 0 16px rgba(100, 230, 174, .16)); animation: vesper-card-turn 24s linear infinite; }
+.vesper-preview__sculpture::before, .vesper-preview__sculpture::after { content: ""; position: absolute; inset: 12%; border: 1px solid rgba(152, 237, 194, .48); border-radius: 50%; transform: rotateX(65deg) rotateZ(28deg); box-shadow: 0 0 14px rgba(103, 223, 167, .18), inset 0 0 14px rgba(103, 223, 167, .12); }
+.vesper-preview__sculpture::after { inset: 20%; transform: rotateY(68deg) rotateZ(-30deg); border-color: rgba(190, 245, 211, .36); }
+.vesper-preview__sculpture i { position: absolute; left: calc(50% + var(--px)); top: calc(50% + var(--py)); width: 3px; height: 3px; border-radius: 50%; background: #b7f5d0; box-shadow: 0 0 7px rgba(140, 255, 192, .95); }
+.vesper-preview__sculpture i:nth-child(1) { --px: -30%; --py: -18%; }
+.vesper-preview__sculpture i:nth-child(2) { --px: 22%; --py: -28%; }
+.vesper-preview__sculpture i:nth-child(3) { --px: 31%; --py: 17%; }
+.vesper-preview__sculpture i:nth-child(4) { --px: -18%; --py: 32%; }
+.vesper-preview__sculpture i:nth-child(5) { --px: -3%; --py: -4%; width: 4px; height: 4px; }
+.vesper-preview__sculpture i:nth-child(6) { --px: 4%; --py: -38%; }
+.vesper-preview__sculpture i:nth-child(7) { --px: -39%; --py: 8%; }
+.vesper-preview__sculpture i:nth-child(8) { --px: 38%; --py: -7%; }
+.vesper-preview__sculpture i:nth-child(9) { --px: 4%; --py: 39%; }
+.vesper-preview__sculpture b { position: absolute; inset: 37%; border-radius: 50%; background: rgba(160, 245, 194, .18); filter: blur(10px); }
+.vesper-preview__footer { position: absolute; left: 13px; right: 13px; bottom: 10px; display: flex; justify-content: space-between; gap: 6px; padding-top: 7px; border-top: 1px solid rgba(194, 231, 207, .18); color: rgba(211, 235, 220, .48); font: 400 4px/1 var(--font-mono); letter-spacing: .07em; }
+@keyframes vesper-card-turn { to { transform: rotate(360deg); } }
+.project-live-links, .project-details__links { display: flex; align-items: center; gap: 12px; }
+.project-live-links a, .project-details__links a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font: 500 8px/1 var(--font-mono); letter-spacing: .07em; text-decoration: none; transition: color .2s ease; }
+.project-live-links a:hover, .project-details__links a:hover { color: var(--accent, #83d9ad); }
+.project-details__links a { font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .vesper-preview__sculpture { animation: none; } }
