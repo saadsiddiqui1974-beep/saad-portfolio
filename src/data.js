@@ -91,15 +91,15 @@ export const projects = [
   },
   {
     number: '04',
-    name: 'Vesper',
+    name: 'Generative Experience',
     category: 'INTERACTIVE WEB EXPERIENCE · PERSONAL PROJECT',
-    description: 'A dark, immersive web experience featuring a generative particle sculpture, refined motion, and a minimal editorial interface.',
+    description: 'An immersive digital experience built around a generative particle sculpture, responsive interactions, and a minimal editorial interface.',
     tags: ['JavaScript', 'Three.js', 'WebGL', 'Motion'],
     visual: 'vesper',
-    glyph: 'V',
+    glyph: 'G',
     demoUrl: 'https://saadsiddiqui1974-beep.github.io/vesper-interactive/',
     repoUrl: 'https://github.com/saadsiddiqui1974-beep/vesper-interactive',
-    projectNote: 'An interactive web experience built around a generative particle sculpture, with a custom favicon and responsive presentation.',
+    projectNote: 'An interactive web experience featuring a custom generative particle sculpture and carefully tuned motion.',
   },
 ]
 
