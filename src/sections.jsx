@@ -322,13 +322,17 @@ function ProjectArtwork({ visual, name, glyph }) {
             </>
           )}
           {visual === 'vesper' && (
-            <div className="vesper-preview">
-              <div className="vesper-preview__nav"><span>SAAD<span>.DEV</span></span><i>MENU&nbsp; +</i></div>
-              <div className="vesper-preview__eyebrow"><i /> DIGITAL EXPERIENCE / 001</div>
-              <div className="vesper-preview__title">Beyond<br /><em>the ordinary.</em></div>
-              <div className="vesper-preview__sculpture"><i /><i /><i /><i /><i /><i /><i /><i /><i /><b /></div>
-              <div className="vesper-preview__footer"><span>GENERATIVE PARTICLE SCULPTURE</span><span>SCROLL TO EXPLORE&nbsp; ↘</span></div>
-            </div>
+            <video
+              className="vesper-project-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Vesper interactive website walkthrough"
+            >
+              <source src={`${import.meta.env.BASE_URL}vesper-preview.webm`} type="video/webm" />
+            </video>
           )}
         </div>
         <span className="project-art__number">{glyph}<i>.</i></span>
