@@ -269,6 +269,11 @@ img, svg { display: block; }
 .project-art { position: relative; aspect-ratio: 1.28 / 1; overflow: hidden; padding: 19px 17px; isolation: isolate; }
 .project-art--arc { background: radial-gradient(ellipse at 66% 44%, rgba(177, 121, 203, .34), transparent 49%), radial-gradient(ellipse at 18% 87%, rgba(233, 150, 112, .22), transparent 47%), #29252d; }
 .project-art--northstar { background: radial-gradient(ellipse at 75% 18%, rgba(64, 182, 125, 0.25), transparent 55%), #101722; }
+.project-art--vesper { background: #05070a; padding: 0; }
+.project-art--vesper .project-art__frame { border: 0; border-radius: 0; background: #05070a; box-shadow: none; }
+.project-art--vesper .project-art__canvas { inset: 0; background: #05070a; }
+.project-art--vesper .project-art__number, .project-art--vesper .project-art__index { display: none; }
+.vesper-project-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #05070a; }
 .project-art--field { background: radial-gradient(ellipse at 77% 55%, rgba(162, 111, 66, .23), transparent 47%), #eee9df; }
 .project-art__frame { position: relative; z-index: 1; width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, .2); border-radius: 3px; background: rgba(8, 9, 14, .55); box-shadow: 0 17px 37px rgba(0, 0, 0, .25); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .project-card:hover .project-art__frame { transform: perspective(1100px) rotateX(var(--tilt-y, 1.3deg)) rotateY(var(--tilt-x, -1deg)) scale(1.015); }
