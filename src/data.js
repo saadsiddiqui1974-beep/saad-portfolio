@@ -64,33 +64,6 @@ export const services = [
 export const projects = [
   {
     number: '01',
-    name: 'Arc Studio',
-    category: 'CREATIVE STUDIO · PERSONAL CONCEPT',
-    description: 'A confident digital home for a fictional design studio, balancing bold typography with a calm, gallery-like portfolio.',
-    tags: ['React', 'Motion', 'Responsive UI'],
-    visual: 'arc',
-    glyph: 'A',
-  },
-  {
-    number: '02',
-    name: 'Northstar',
-    category: 'PRODUCT DASHBOARD · PERSONAL CONCEPT',
-    description: 'A dark, data-rich dashboard concept built around readable charts, modular cards, and an effortless sense of clarity.',
-    tags: ['React', 'Tailwind CSS', 'Data UI'],
-    visual: 'northstar',
-    glyph: 'N',
-  },
-  {
-    number: '03',
-    name: 'Form & Field',
-    category: 'E-COMMERCE · PERSONAL CONCEPT',
-    description: 'A warm editorial storefront for a fictional objects brand, designed to let the product and photography breathe.',
-    tags: ['JavaScript', 'CSS', 'Commerce UI'],
-    visual: 'field',
-    glyph: 'F',
-  },
-  {
-    number: '04',
     name: 'Generative Experience',
     category: 'INTERACTIVE WEB EXPERIENCE · PERSONAL PROJECT',
     description: 'An immersive digital experience built around a generative particle sculpture, responsive interactions, and a minimal editorial interface.',
