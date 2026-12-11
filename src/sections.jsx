@@ -370,7 +370,22 @@ function ProjectCard({ project, index, reduceMotion }) {
           onPointerMove={tiltArtwork}
           onPointerLeave={resetArtworkTilt}
         >
-          <ProjectArtwork visual={project.visual} name={project.name} glyph={project.glyph} />
+          {project.visual === 'vesper' ? (
+            <video
+              className="project-preview-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Looping preview of the interactive particle portfolio"
+              style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
+            >
+              <source src={`${import.meta.env.BASE_URL}videos/vesper-preview.mp4`} type="video/mp4" />
+            </video>
+          ) : (
+            <ProjectArtwork visual={project.visual} name={project.name} glyph={project.glyph} />
+          )}
         </a>
       ) : (
         <button
