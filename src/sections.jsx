@@ -360,17 +360,31 @@ function ProjectCard({ project, index, reduceMotion }) {
 
   return (
     <motion.article className={`project-card project-card--${project.visual}`} {...reveal(reduceMotion, index * 0.08)}>
-      <button
-        className="project-preview-button"
-        type="button"
-        aria-label={`Open ${project.name} project details`}
-        aria-expanded={detailsOpen}
-        onClick={() => setDetailsOpen((open) => !open)}
-        onPointerMove={tiltArtwork}
-        onPointerLeave={resetArtworkTilt}
-      >
-        <ProjectArtwork visual={project.visual} name={project.name} glyph={project.glyph} />
-      </button>
+      {project.visual === 'vesper' && project.demoUrl ? (
+        <a
+          className="project-preview-button"
+          href={project.demoUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${project.name} portfolio in a new tab`}
+          onPointerMove={tiltArtwork}
+          onPointerLeave={resetArtworkTilt}
+        >
+          <ProjectArtwork visual={project.visual} name={project.name} glyph={project.glyph} />
+        </a>
+      ) : (
+        <button
+          className="project-preview-button"
+          type="button"
+          aria-label={`Open ${project.name} project details`}
+          aria-expanded={detailsOpen}
+          onClick={() => setDetailsOpen((open) => !open)}
+          onPointerMove={tiltArtwork}
+          onPointerLeave={resetArtworkTilt}
+        >
+          <ProjectArtwork visual={project.visual} name={project.name} glyph={project.glyph} />
+        </button>
+      )}
       <div className="project-card__body">
         <div className="project-title-line">
           <div><span className="project-category">{project.category}</span><h3>{project.name}<span>.</span></h3></div>
